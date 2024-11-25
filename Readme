@@ -1,1 +1,7 @@
-Test
+Hunting Queries
+
+The purpose of this repository is to share hunting queries that can be used by anyone and are understandable. These queries are intended to increase detection coverage through the logs of Microsoft Security products, FortiSIEM and Crowdstrike products.
+Not all suspicious activities generate an alert by default, but many of those activities can be made detectable through the logs. These queries include Detection Rules, Hunting Queries and Visualisations.
+Most of the queries were inspired by Github @SLimKQL and https://github.com/Azure/Azure-Sentinel/tree/master/Hunting%20Queries
+
+Thank You!
