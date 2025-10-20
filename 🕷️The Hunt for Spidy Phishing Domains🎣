@@ -1,0 +1,6 @@
+let Whitelist = dynamic(["microsoftazuread-sso.com"]);
+let SpidyDomains = dynamic(["-sso.com","-servicedesk.com","-okta.com","-vpn.com","-help.com","-helpdesk.com","-corp.com","-internal.com","-servicenow.com"]);
+let EmailUrl = EmailUrlInfo | where UrlDomain has_any(SpidyDomains) and not (UrlDomain has_any(Whitelist));
+let MDOUrl = UrlClickEvents | where UrlChain has_any (SpidyDomains) and not (UrlChain has_any (Whitelist));
+let MDEUrl = DeviceNetworkEvents | where RemoteUrl has_any(SpidyDomains) and not (RemoteUrl has_any(Whitelist));
+union EmailUrl, MDOUrl, MDEUrl
