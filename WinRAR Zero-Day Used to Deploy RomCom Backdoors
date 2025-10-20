@@ -1,0 +1,9 @@
+// CVE-2025-8088 Detection: WinRAR zero-day exploited for RomCom backdoors
+let InboundEmailAttachment =
+EmailAttachmentInfo
+| distinct FileName;
+DeviceFileEvents
+| where ActionType == "FileCreated"
+| where InitiatingProcessVersionInfoOriginalFileName == "WinRAR.exe"
+| where FolderPath has "\\Microsoft\\Windows\\Start Menu\\Programs\\Startup"
+| where InitiatingProcessCommandLine has_any(InboundEmailAttachment)
