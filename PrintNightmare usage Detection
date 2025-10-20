@@ -1,0 +1,4 @@
+DeviceFileEvents
+| where Timestamp > ago(7d)
+| where ActionType == "FileCreated"
+| where FolderPath startswith "C:\\WINDOWS\\SYSTEM32\\SPOOL\\drivers"
