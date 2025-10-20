@@ -1,0 +1,55 @@
+// CVE-2025-50154: Explorer-triggered SMB after .LNK creation
+
+let lookback = 1d;
+
+let correlate_window_before = 5m;
+
+let correlate_window_after  = 2m;
+
+let smbPorts = dynamic([445,139]);
+
+// LNKs recently created by likely script tooling
+
+let recentLnks =
+
+    DeviceFileEvents
+
+    | where TimeGenerated > ago(lookback)
+
+    | where ActionType == "FileCreated"
+
+    | where FileName endswith ".lnk"
+
+    | where InitiatingProcessFileName in~ ("powershell.exe","wscript.exe","cscript.exe","cmd.exe")
+
+      or InitiatingProcessCommandLine has_any (".CreateShortcut(", "WScript.Shell", ".lnk")
+
+    | project DeviceId, LnkTS=TimeGenerated, LnkPath=FolderPath, LnkFile=FileName,
+
+              LnkCreator=InitiatingProcessFileName, LnkCreatorCmd=InitiatingProcessCommandLine;
+
+// Explorer talking SMB out (likely icon/target resolution)
+
+DeviceNetworkEvents
+
+| where TimeGenerated > ago(lookback)
+
+| where InitiatingProcessFileName =~ "explorer.exe"
+
+| where Protocol == "Tcp" and RemotePort in (smbPorts)
+
+| extend IsPrivate = iff(isnotempty(RemoteIP), ipv4_is_private(RemoteIP), false)
+
+| where IsPrivate == false  // focus on external SMB; remove if you want internal as well
+
+| join kind=leftouter recentLnks on DeviceId
+
+| where LnkTS between (TimeGenerated - correlate_window_before .. TimeGenerated + correlate_window_after)
+
+| project TimeGenerated, DeviceName, InitiatingProcessAccountName, RemoteIP, RemotePort, RemoteUrl,
+
+          InitiatingProcessFileName, InitiatingProcessCommandLine,
+
+          LnkPath, LnkFile, LnkCreator, LnkCreatorCmd
+
+| order by TimeGenerated desc
