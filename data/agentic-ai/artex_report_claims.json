@@ -149,6 +149,20 @@
       "passage_reference": "The Storm-0940 connection: independent Okta activity from October 9-23 using 144.172.64.128",
       "claim": "historical_infrastructure_overlap",
       "framework_attribution_limit": "Okta cannot independently attribute all activity to ARTEX"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.99",
+      "framework": "artex",
+      "source": "Expel",
+      "source_url": "https://expel.com/blog/storm-0940-artex-attacks-connectwise-app-abuse-and-okta-sign-ups/",
+      "report_published": "2026-10-21",
+      "observation_end": "2026-10-14",
+      "source_role": "original_telemetry_correlated",
+      "origin_group": "expel-okta-customer-2026-10-21",
+      "passage_reference": "Okta self-service registration abuse (observed by Expel): 144.172.64.99 Oct 13 07:52 to Oct 14 00:35 UTC",
+      "claim": "historical_infrastructure_overlap",
+      "framework_attribution_limit": "Expel explicitly says shared IP alone does not prove ARTEX was used"
     }
   ]
 }
