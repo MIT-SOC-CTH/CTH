@@ -20,7 +20,7 @@ def main():
     rows = parse(raw)
     original = list(csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline="")))
     valid = [r for r in rows if r["status"] == "pending_review"]
-    invalid = [r for r in rows if r["status"] == "invalid"]
+    invalid = [r for r in rows if r["status"] != "pending_review"]
     keys = {(r["indicator_type"], r["indicator"], r["framework"]) for r in valid}
     report = {
         "source": URL,
@@ -35,6 +35,13 @@ def main():
         "records_by_framework": dict(Counter(f for r in rows for f in set(r["framework"].split()) or {"unattributed"})),
         "validation_errors": dict(Counter(r["validation_error"] for r in invalid)),
         "unsupported_types": dict(Counter(r["indicator_type"] for r in invalid if r["validation_error"] == "unsupported type")),
+        "malformed_records": sum(r["status"] == "invalid" for r in rows),
+        "unsupported_records": sum(r["status"] == "unsupported" for r in rows),
+        "records_by_classification": dict(Counter(r["classification"] for r in rows)),
+        "records_by_match_type": dict(Counter(r["match_type"] for r in rows)),
+        "baseline": {"upstream_rows": 2017, "structurally_valid": 782, "invalid_or_unsupported": 1235},
+        "delta_vs_baseline": {"upstream_rows": len(original)-2017, "structurally_valid": len(valid)-782,
+                              "invalid_or_unsupported": len(invalid)-1235},
         "independently_validated": 0,
     }
     write_csv(out/"pending_review.csv", rows)
@@ -42,6 +49,10 @@ def main():
     (out/"NOTICE.txt").write_text("Untrusted review-only CSV; use formula-safe import. No independent maliciousness validation. See upstream MIT notice.\n")
     (out/"LICENSE.txt").write_text(Path("docs/agentic-ai-third-party-notices.md").read_text())
     print(json.dumps({k:v for k,v in report.items() if isinstance(v,int)}, indent=2))
+    print(json.dumps({"validation_errors": report["validation_errors"],
+                      "unsupported_types": report["unsupported_types"],
+                      "records_by_classification": report["records_by_classification"],
+                      "delta_vs_baseline": report["delta_vs_baseline"]}, indent=2))
     if not valid:
         raise ValueError("no structurally valid indicators")
 
