@@ -66,8 +66,11 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
             raise ValueError('future source reference')
         expires=observed+timedelta(days=7)
         c=Candidate(*key)
+        # Independent infrastructure overlap is *not* independent ARTEX attribution.
+        claim_result=('association' if ref['claim']=='framework_association'
+                      else 'related_indicator')
         claim=dict(indicator=c.indicator,framework=c.framework,source_url=ref['source_url'],
-            result='association',origin_reference=ref['origin_group'],
+            result=claim_result,origin_reference=ref['origin_group'],
             excerpt_reference=ref['passage_reference'],retrieved_at=now.isoformat(),
             observed_at=observed.isoformat(),expires_at=expires.isoformat(),
             origin_group=ref['origin_group'])
