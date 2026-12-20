@@ -74,8 +74,13 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
     for row in rows:
         c=Candidate(row['indicator_type'],row['indicator'],row['framework'])
         check=aggregate(c,byid.get(c.indicator_id,[]),now)
+        original_groups=sorted({item['independence_group'] for item in vendor_records
+            if item['indicator_id']==c.indicator_id and item['source_role'] in
+            {'original_reporting','original_telemetry','original_telemetry_correlated'}})
         row.update(active_evidence_ids=check['evidence_ids'],
             source_reference_count=len(byid.get(c.indicator_id,[])),
+            claimed_original_source_groups=original_groups,
+            independently_reviewed_source_groups=0,
             independent_verified_groups=0,
             freshness_basis='upstream_reported_date_proxy')
     rdap_records=[]
@@ -112,6 +117,8 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
         "curated_report_references":len(vendor_records),
         "referenced_candidates":len(byid),
         "historical_report_references":sum(x['freshness']=='historical' for x in vendor_records),
+        "historical_candidates_with_two_claimed_original_groups":sum(
+            len(r['claimed_original_source_groups'])>=2 for r in rows),
         "rdap_context_records":len(rdap_records),"independently_validated":0,
         "live_requests":0,"promoted":0,"master_modified":False}
     (output/"report.json").write_text(json.dumps(report,indent=2)+"\n")
