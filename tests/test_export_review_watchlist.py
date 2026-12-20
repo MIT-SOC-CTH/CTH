@@ -8,7 +8,7 @@ from scripts.agentic_ai.sync_iocs import FIELDS, ROOT
 from scripts.agentic_ai.export_review_watchlist import build
 
 SNAP = ROOT / "data/agentic-ai/pending_review.csv"
-MASTER = ROOT / "data/agentic-ai/agentic_ai_iocs.csv"
+MASTER = ROOT / "data/agentic-ai/approved_iocs.csv"
 
 
 def row(**changes):
