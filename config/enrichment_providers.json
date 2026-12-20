@@ -1,0 +1,51 @@
+{
+  "network_enabled": false,
+  "auto_promote": false,
+  "providers": {
+    "circl_hashlookup": {
+      "enabled": false,
+      "license_status": "eligible",
+      "data_license": "CC-BY",
+      "attribution": "CIRCL Hashlookup https://www.circl.lu/services/hashlookup/",
+      "redistribution_allowed": true,
+      "reviewed_at": "2026-12-20",
+      "daily_budget": 100,
+      "minimum_interval": 2
+    },
+    "malwarebazaar": {
+      "enabled": false,
+      "license_status": "pending",
+      "redistribution_allowed": false
+    },
+    "threatfox": {
+      "enabled": false,
+      "license_status": "pending",
+      "redistribution_allowed": false
+    },
+    "urlhaus": {
+      "enabled": false,
+      "license_status": "pending",
+      "redistribution_allowed": false
+    },
+    "otx": {
+      "enabled": false,
+      "license_status": "pending",
+      "redistribution_allowed": false
+    },
+    "feodo_tracker": {
+      "enabled": false,
+      "license_status": "pending",
+      "redistribution_allowed": false
+    },
+    "sslbl": {
+      "enabled": false,
+      "license_status": "pending",
+      "redistribution_allowed": false
+    },
+    "yaraify": {
+      "enabled": false,
+      "license_status": "pending",
+      "redistribution_allowed": false
+    }
+  }
+}
