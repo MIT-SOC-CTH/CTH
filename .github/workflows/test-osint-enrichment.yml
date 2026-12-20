@@ -1,0 +1,28 @@
+name: OSINT enrichment tests
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_*.py'
+      - run: git diff --exit-code -- data/agentic-ai/agentic_ai_iocs.csv
+      - run: python -m scripts.agentic_ai.live_test
+      - run: python -m scripts.agentic_ai.intelligence_engine --input agentic-live-report/pending_review.csv --output migration
+      - run: python -m scripts.agentic_ai.enrichment.review_cli --mock --input migration/candidates_v2.csv --output mock-enrichment
+      - run: git diff --exit-code -- data/agentic-ai/agentic_ai_iocs.csv
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: osint-mock-integration-report
+          path: mock-enrichment/report.json
+          retention-days: 7
+          if-no-files-found: error
