@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "network_enabled": false,
+  "auto_promote": false,
+  "max_records": 500,
+  "providers": {
+    "circl_hashlookup": {
+      "offline_ingest_enabled": false,
+      "license_status": "eligible_context_only",
+      "data_license": "CC-BY",
+      "attribution": "CIRCL Hashlookup",
+      "allowed_types": [
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "allowed_results": [
+        "known_file"
+      ],
+      "source_hosts": [
+        "hashlookup.circl.lu"
+      ],
+      "redistribution_allowed": false
+    },
+    "malwarebazaar": {
+      "offline_ingest_enabled": false,
+      "license_status": "pending",
+      "data_license": "",
+      "attribution": "",
+      "allowed_types": [
+        "sha256",
+        "md5"
+      ],
+      "allowed_results": [],
+      "source_hosts": []
+    },
+    "threatfox": {
+      "offline_ingest_enabled": false,
+      "license_status": "pending",
+      "data_license": "",
+      "attribution": "",
+      "allowed_types": [
+        "ipv4",
+        "domain"
+      ],
+      "allowed_results": [],
+      "source_hosts": []
+    },
+    "urlhaus": {
+      "offline_ingest_enabled": false,
+      "license_status": "pending",
+      "data_license": "",
+      "attribution": "",
+      "allowed_types": [
+        "url",
+        "domain"
+      ],
+      "allowed_results": [],
+      "source_hosts": []
+    },
+    "otx": {
+      "offline_ingest_enabled": false,
+      "license_status": "pending",
+      "data_license": "",
+      "attribution": "",
+      "allowed_types": [],
+      "allowed_results": [],
+      "source_hosts": []
+    },
+    "virustotal": {
+      "offline_ingest_enabled": false,
+      "license_status": "blocked_free_business_use",
+      "data_license": "",
+      "attribution": "",
+      "allowed_types": [],
+      "allowed_results": [],
+      "source_hosts": []
+    },
+    "abuseipdb": {
+      "offline_ingest_enabled": false,
+      "license_status": "blocked_free_commercial_use",
+      "data_license": "",
+      "attribution": "",
+      "allowed_types": [],
+      "allowed_results": [],
+      "source_hosts": []
+    }
+  }
+}
