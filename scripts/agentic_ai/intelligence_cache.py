@@ -1,4 +1,5 @@
 """Local SQLite cache, not a committed intelligence database."""
+from datetime import datetime
 import sqlite3
 import json
 from dataclasses import asdict
@@ -18,7 +19,12 @@ class EvidenceCache:
         if ttl <= 0 or evidence.result in {"rate_limited", "unavailable"}:
             return
         now = utc_now().timestamp() if now is None else now
-        self.db.execute("INSERT OR REPLACE INTO evidence_cache VALUES (?,?,?,?)", (evidence.provider, evidence.indicator_id, now+ttl, json.dumps(asdict(evidence))))
+        expires = now + ttl
+        if evidence.expires_at:
+            expires = min(expires, datetime.fromisoformat(evidence.expires_at).timestamp())
+        if expires <= now:
+            return
+        self.db.execute("INSERT OR REPLACE INTO evidence_cache VALUES (?,?,?,?)", (evidence.provider, evidence.indicator_id, expires, json.dumps(asdict(evidence))))
         self.db.commit()
 
     def close(self):
