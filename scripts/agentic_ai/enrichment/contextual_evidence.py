@@ -16,6 +16,7 @@ def vendor_claim(candidate, claim):
         raise ValueError("original report and passage reference required")
     return Evidence(candidate.indicator_id, "vendor_report", claim["result"],
         claim["retrieved_at"], source_url=claim["source_url"],
+        independence_group=claim.get("origin_group", ""),
         observed_at=claim["observed_at"], expires_at=claim["expires_at"],
         queried_indicator=candidate.indicator, matched_indicator=candidate.indicator,
         match_scope="exact", origin_reference=claim["origin_reference"],
