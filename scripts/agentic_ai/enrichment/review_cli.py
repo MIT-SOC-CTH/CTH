@@ -36,7 +36,9 @@ def run(source, output):
     clock=[100.0]
     def transport(kind,value):
         counts["mock_requests"]+=1
-        return 200,json.dumps({kind.upper():value}).encode()
+        # Independent documented response shapes, not derived from parser.
+        fixtures = {"md5": {"MD5": value}, "sha1": {"SHA-1": value}, "sha256": {"SHA-256": value}}
+        return 200,json.dumps(fixtures[kind]).encode()
     def pass_once():
         cache=EvidenceCache(output/"mock-cache.sqlite3")
         limiter=RateLimiter(output/"mock-budget.sqlite3",policy["daily_budget"],policy["minimum_interval"],lambda:clock[0],lambda n:clock.__setitem__(0,clock[0]+n))
