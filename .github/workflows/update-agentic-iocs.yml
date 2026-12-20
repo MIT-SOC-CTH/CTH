@@ -58,23 +58,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git fetch origin refs/heads/main:refs/remotes/origin/main
-          test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
           branch=automation/agentic-ioc-review
-          remote=$(git ls-remote --heads origin "$branch")
-          expected=$(printf '%s' "$remote" | cut -f1)
+          result=$(bash scripts/agentic_ai/publication_git.sh)
           pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
-          cp operational-report/pending_review.csv data/agentic-ai/pending_review.csv
-          cp operational-report/candidate_state.json data/agentic-ai/candidate_state.json
-          git add -- data/agentic-ai/pending_review.csv data/agentic-ai/candidate_state.json
-          if git diff --cached --quiet; then
-            if [ -n "$pr" ]; then gh pr close "$pr" --comment "Upstream matches current main snapshot."; fi
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'chore: refresh upstream IOC review snapshot'
-          git push --force-with-lease="refs/heads/$branch:$expected" origin "HEAD:refs/heads/$branch"
-          if [ -z "$pr" ]; then
-            gh pr create --base main --head "$branch" --title 'Review upstream Agentic AI IOC changes' --body 'Unverified review snapshot. No automatic promotion.'
-          fi
+          case "$result" in
+            unchanged)
+              if [ -n "$pr" ]; then gh pr close "$pr" --comment "Upstream matches current main snapshot."; fi
+              ;;
+            existing|published)
+              if [ -z "$pr" ]; then
+                gh pr create --base main --head "$branch" --title 'Review upstream Agentic AI IOC changes' --body 'Unverified review snapshot. No automatic promotion.'
+              fi
+              ;;
+            *) exit 1 ;;
+          esac
