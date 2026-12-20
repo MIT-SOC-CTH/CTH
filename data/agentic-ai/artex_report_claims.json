@@ -163,6 +163,34 @@
       "passage_reference": "Okta self-service registration abuse (observed by Expel): 144.172.64.99 Oct 13 07:52 to Oct 14 00:35 UTC",
       "claim": "historical_infrastructure_overlap",
       "framework_attribution_limit": "Expel explicitly says shared IP alone does not prove ARTEX was used"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.128",
+      "framework": "artex",
+      "source": "Huntress",
+      "source_url": "https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access",
+      "report_published": "2026-10-16",
+      "observation_end": "2026-10-15",
+      "source_role": "original_telemetry_correlated",
+      "origin_group": "huntress-connectwise-2026-10",
+      "passage_reference": "October 17 update: own observed app sign-ins from 144.172.64.128 on October 15",
+      "claim": "historical_infrastructure_overlap",
+      "framework_attribution_limit": "Own telemetry confirms activity, not direct ARTEX attribution"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.99",
+      "framework": "artex",
+      "source": "Huntress",
+      "source_url": "https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access",
+      "report_published": "2026-10-16",
+      "observation_end": "2026-10-14",
+      "source_role": "original_telemetry_correlated",
+      "origin_group": "huntress-connectwise-2026-10",
+      "passage_reference": "October 19 update: own observed concentrated failed password spray from 144.172.64.99 October 10-14",
+      "claim": "historical_infrastructure_overlap",
+      "framework_attribution_limit": "Own telemetry confirms activity, not direct ARTEX attribution"
     }
   ]
 }
