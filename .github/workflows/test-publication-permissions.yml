@@ -1,11 +1,10 @@
 name: Publication permission smoke test
 on:
-  workflow_dispatch:
-    inputs:
-      confirmation:
-        description: Type TEST to authorize temporary branch and draft PR
-        required: true
-        type: string
+  push:
+    branches:
+      - feature/agentic-operational-mvp
+    paths:
+      - .github/workflows/test-publication-permissions.yml
 permissions:
   contents: read
 concurrency:
@@ -13,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   smoke:
-    if: github.ref == 'refs/heads/feature/agentic-operational-mvp' && inputs.confirmation == 'TEST'
+    if: github.ref == 'refs/heads/feature/agentic-operational-mvp' && github.event.head_commit.message == 'test: execute one-shot publication smoke'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -37,7 +36,10 @@ jobs:
           trap cleanup EXIT
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit --allow-empty -m 'test: publication permission smoke'
+          marker="publication-smoke-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.txt"
+          printf '%s\n' 'Temporary permission test only.' > "$marker"
+          git add -- "$marker"
+          git commit -m 'test: publication permission smoke'
           git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
           pushed=true
           pr=$(gh pr create --draft --base "$base" --head "$branch" --title 'Temporary publication permission smoke test' --body 'Permission test only. Do not merge.')
