@@ -1,6 +1,9 @@
 name: CIRCL controlled live smoke
 on:
-  workflow_dispatch:
+  pull_request:
+    types: [synchronize]
+    paths:
+      - '.github/workflows/circl-live-smoke.yml'
 permissions:
   contents: read
 concurrency:
@@ -8,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   smoke:
-    if: ${{ false }}
+    if: github.event.pull_request.number == 3 && github.event.pull_request.head.repo.full_name == github.repository && github.event.pull_request.head.ref == 'feature/agentic-osint-enrichment' && github.event.before == '0c148d3ec4848cc12c115310e9abf0c2835f3645' && github.run_attempt == 1
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
