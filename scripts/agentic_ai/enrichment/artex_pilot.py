@@ -106,8 +106,8 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
     import ipaddress
     ips=[str(ipaddress.ip_address(i)) for i in ips]
     literal=json.dumps(ips)
-    (output/"defender_historical_ip.kql").write_text("// Historical candidate matches only; not confirmed compromise\nlet ips = dynamic("+literal+");\nDeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where RemoteIP in (ips)\n| project Timestamp, DeviceName, RemoteIP, RemoteUrl, InitiatingProcessFileName\n")
-    (output/"sentinel_historical_ip.kql").write_text("// Historical candidate matches only; not confirmed compromise\nlet ips = dynamic("+literal+");\nCommonSecurityLog\n| where TimeGenerated > ago(30d)\n| where SourceIP in (ips) or DestinationIP in (ips)\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction\n")
+    (output/"defender_historical_ip.kql").write_text("// HUNT ONLY: historical candidate matches, not confirmed compromise\nlet ips = dynamic("+literal+");\nDeviceNetworkEvents\n| where Timestamp > ago(30d)\n| where RemoteIP in (ips)\n| project Timestamp, DeviceName, RemoteIP, RemoteUrl, InitiatingProcessFileName\n")
+    (output/"sentinel_historical_ip.kql").write_text("// HUNT ONLY: historical candidate matches, not confirmed compromise\nlet ips = dynamic("+literal+");\nCommonSecurityLog\n| where TimeGenerated > ago(30d)\n| where SourceIP in (ips) or DestinationIP in (ips)\n| project TimeGenerated, SourceIP, DestinationIP, DeviceAction\n")
     report={"candidates":len(rows),"freshness":dict(Counter(r["freshness"] for r in rows)),
         "curated_report_references":len(vendor_records),
         "referenced_candidates":len(byid),
