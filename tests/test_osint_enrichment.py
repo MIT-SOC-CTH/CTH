@@ -9,6 +9,8 @@ from scripts.agentic_ai.enrichment.evidence_store import export_evidence
 from scripts.agentic_ai.enrichment.http_client import lookup_hash
 
 class Limiter:
+    def cooldown(self):
+        pass
     def acquire(self):
         pass
 
@@ -54,6 +56,20 @@ class TestOSINT(unittest.TestCase):
             r=RateLimiter(path,2,2,lambda:t[0],lambda n:None)
             with self.assertRaises(BudgetExhausted):
                 r.acquire()
+            r.close()
+    def test_persistent_cooldown(self):
+        from scripts.agentic_ai.enrichment.rate_limiter import CooldownActive
+        t=[100.0]
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/"budget.db"
+            r=RateLimiter(path,clock=lambda:t[0])
+            r.cooldown(60)
+            r.close()
+            r=RateLimiter(path,clock=lambda:t[0])
+            with self.assertRaises(CooldownActive):
+                r.acquire()
+            t[0]=160
+            r.acquire()
             r.close()
     def test_export(self):
         e=self.provider(200,json.dumps({"MD5":"a"*32}).encode()).lookup(self.c)
