@@ -8,6 +8,8 @@ from scripts.agentic_ai.enrichment.http_client import lookup_hash
 from scripts.agentic_ai.enrichment.rate_limiter import BudgetExhausted, CooldownActive
 from scripts.agentic_ai.validate_iocs import normalize
 
+RESPONSE_HASH_FIELDS = {"md5": "MD5", "sha1": "SHA-1", "sha256": "SHA-256"}
+
 class CIRCL(Provider):
     name = "circl_hashlookup"
     supported_types = frozenset({"md5","sha1","sha256"})
@@ -56,7 +58,7 @@ class CIRCL(Provider):
             return evidence("unavailable")
         try:
             data = json.loads(raw)
-            if not isinstance(data,dict) or not isinstance(data.get(kind.upper()),str) or data[kind.upper()].lower()!=value:
+            if not isinstance(data,dict) or not isinstance(data.get(RESPONSE_HASH_FIELDS[kind]),str) or data[RESPONSE_HASH_FIELDS[kind]].lower()!=value:
                 raise ValueError("mismatch")
         except (ValueError, UnicodeError):
             return evidence("invalid_response")
