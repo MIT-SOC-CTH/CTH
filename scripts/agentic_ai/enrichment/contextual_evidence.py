@@ -10,7 +10,7 @@ def vendor_claim(candidate, claim):
         raise ValueError("HTTPS source reference required")
     if claim["indicator"] != candidate.indicator or claim["framework"] != candidate.framework:
         raise ValueError("claim mismatch")
-    if claim["result"] not in {"association", "malicious", "contradicted"}:
+    if claim["result"] not in {"association", "malicious", "contradicted", "related_indicator"}:
         raise ValueError("unsupported claim")
     if not claim["origin_reference"] or not claim["excerpt_reference"]:
         raise ValueError("original report and passage reference required")
