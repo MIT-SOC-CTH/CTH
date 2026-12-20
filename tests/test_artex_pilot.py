@@ -92,3 +92,43 @@ class ArtexPilotTests(unittest.TestCase):
             temp_claims.write_text(json.dumps(refs))
             with self.assertRaisesRegex(ValueError, "future source"):
                 run(SOURCE, base / "out", AS_OF, claims_path=temp_claims)
+
+    def test_licensed_provider_fixture_remains_historical_and_unapproved(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            # Synthetic claims only; these are not real provider assessments.
+            policy = {
+                "schema_version": 1, "network_enabled": False,
+                "auto_promote": False, "max_records": 10,
+                "providers": {"synthetic": {
+                    "offline_ingest_enabled": True, "license_status": "eligible",
+                    "data_license": "TEST-FIXTURE", "attribution": "synthetic",
+                    "allowed_types": ["ipv4"], "allowed_results": ["malicious"],
+                    "source_hosts": ["fixtures.example.org"]}}}
+            (base / "policy.json").write_text(json.dumps(policy))
+            entry = {
+                "schema_version": 1, "provider": "synthetic",
+                "indicator_type": "ipv4", "indicator": "144.172.64.99",
+                "framework": "artex", "result": "malicious",
+                "record_id": "synthetic-example", "origin_group": "test-origin",
+                "source_url": "https://fixtures.example.org/report",
+                "observed_at": "2026-10-14T00:00:00+00:00",
+                "retrieved_at": "2026-12-19T00:00:00+00:00",
+                "expires_at": "2026-10-20T00:00:00+00:00"}
+            (base / "fixture.jsonl").write_text(json.dumps(entry) + "\n")
+            report = run(SOURCE, base / "pilot", AS_OF,
+                provider_snapshot=base / "fixture.jsonl",
+                snapshot_policy=base / "policy.json")
+            self.assertEqual(report["offline_provider"]["offline_snapshot_records"], 1)
+            self.assertEqual(report["offline_provider"]["live_requests"], 0)
+            results = [json.loads(x) for x in
+                (base / "pilot/offline_provider_assessments.jsonl").read_text().splitlines()]
+            self.assertEqual(len(results), 384)
+            target = next(r for r in results if r["indicator_id"] ==
+                next(row["indicator_id"] for row in
+                    [json.loads(x) for x in (base / "pilot/manifest.jsonl").read_text().splitlines()]
+                    if row["indicator"] == "144.172.64.99"))
+            self.assertEqual(target["historical_records"], 1)
+            self.assertEqual(target["provisional_maliciousness_points"], 0)
+            self.assertEqual(target["independent_verified_groups"], 0)
+            self.assertFalse(target["promoted"])
