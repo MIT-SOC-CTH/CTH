@@ -6,7 +6,7 @@ import hashlib
 import os
 from pathlib import Path
 from urllib.request import urlopen
-from scripts.agentic_ai.validate_iocs import normalize
+from scripts.agentic_ai.validate_iocs import normalize, semantics, UnsupportedType
 
 ROOT = Path(__file__).resolve().parents[2]
 FIELDS = ["indicator","indicator_type","framework","classification","match_type","framework_confidence","malicious_confidence","source_confidence","source_url","source","actor","reported","review_by","description","status","recommended_action","source_snapshot_sha256","validation_error"]
@@ -22,17 +22,24 @@ def parse(raw):
         if None in r or any(r.get(k) is None for k in REQUIRED):
             raise ValueError("malformed CSV row")
         error = ""
+        status = "pending_review"
+        classification, match_type = "unverified", "review_required"
         try:
             kind, value = normalize(r["type"], r["value"])
+            classification, match_type = semantics(kind, value)
+        except UnsupportedType as exc:
+            kind, value, error = r["type"], r["value"], str(exc)
+            status = "unsupported"
         except ValueError as exc:
             kind, value, error = r["type"], r["value"], str(exc)
+            status = "invalid"
         framework = " ".join(sorted(set(r["framework"].lower().split())))
         row = dict(indicator=value, indicator_type=kind, framework=framework,
-            classification="unverified", match_type="review_required",
+            classification=classification, match_type=match_type,
             framework_confidence="", malicious_confidence="", source_confidence=r["confidence"],
             source_url=r["source_url"], source=r["source"], actor=r["actor"],
             reported=r["reported"], review_by=r["review_by"], description=r["context"],
-            status="invalid" if error else "pending_review", recommended_action="review_only",
+            status=status, recommended_action="review_only",
             source_snapshot_sha256=digest, validation_error=error)
         # Preserve distinct evidence records rather than discard conflicting context.
         key = tuple(row[k] for k in FIELDS if k != "source_snapshot_sha256")
