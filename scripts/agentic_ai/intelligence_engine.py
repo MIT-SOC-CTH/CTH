@@ -9,7 +9,7 @@ from scripts.agentic_ai.sync_iocs import FIELDS
 V2_FIELDS = FIELDS + ["schema_version", "indicator_id", "verdict", "evidence_count", "independent_source_count", "evidence_ids", "first_seen", "last_seen", "first_added", "last_validated", "valid_until", "false_positive_risk", "mitre_attack", "approval_status"]
 
 def migrate(row):
-    if not set(FIELDS).issubset(row):
+    if None in row or not set(FIELDS).issubset(row) or any(not isinstance(row[k], str) for k in FIELDS):
         raise ValueError("missing Phase 1 fields")
     if row["status"] not in {"pending_review", "invalid", "unsupported"}:
         raise ValueError("unexpected Phase 1 status")
@@ -53,7 +53,7 @@ def main():
     args.output.mkdir(parents=True, exist_ok=False)
     with args.input.open(encoding="utf-8-sig", newline="") as f:
         reader = csv.DictReader(f, strict=True)
-        if not reader.fieldnames or not set(FIELDS).issubset(reader.fieldnames):
+        if not reader.fieldnames or len(reader.fieldnames) != len(set(reader.fieldnames)) or not set(FIELDS).issubset(reader.fieldnames):
             raise ValueError("invalid input schema")
         rows = [migrate(row) for row in reader]
     with (args.output/"candidates_v2.csv").open("w", encoding="utf-8", newline="") as f:
