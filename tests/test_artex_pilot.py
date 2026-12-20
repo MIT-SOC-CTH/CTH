@@ -48,6 +48,26 @@ class ArtexPilotTests(unittest.TestCase):
             self.assertTrue(all(r["freshness"] == "historical" for r in evidence))
             self.assertEqual(sum(r["source_role"] == "secondary_citation_of_microsoft" for r in evidence), 3)
             self.assertEqual(sum(r["source_role"] == "original_telemetry_correlated" for r in evidence), 6)
+            # Original IP overlap can never become a direct ARTEX association claim.
+            self.assertEqual(sum(r["result"] == "related_indicator" for r in evidence), 6)
+            self.assertEqual(sum(r["result"] == "association" for r in evidence), 8)
+            pack = [json.loads(x) for x in
+                (base / "pilot/analyst_review_queue.jsonl").read_text().splitlines()]
+            self.assertEqual(len(pack), 384)
+            self.assertTrue(all(not x["approved"] and not x["promotion_eligible"]
+                                and not x["deployment_eligible"] for x in pack))
+            focus = sorted(x["indicator"] for x in pack if x["triage_priority"] == "retrospective_hunt")
+            self.assertEqual(focus, ["144.172.64.128", "144.172.64.99"])
+            self.assertEqual(report["analyst_hunt_review"]["historical_correlated_hunt_ips"], 2)
+            metadata = json.loads((base / "pilot/historical_hunt_metadata.json").read_text())
+            self.assertFalse(metadata["automated_deployment"])
+            for filename in ("sentinel_correlated_historical_ips.kql",
+                             "defender_correlated_historical_ips.kql"):
+                kql = (base / "pilot" / filename).read_text()
+                self.assertIn("HUNT ONLY", kql)
+                self.assertIn("144.172.64.128", kql)
+                self.assertIn("144.172.64.99", kql)
+                self.assertNotIn("104.194.150.21", kql)
             with (base / "pilot/sentinel_review.csv").open(newline="") as f:
                 review = list(csv.DictReader(f))
             self.assertTrue(review)
