@@ -9,8 +9,10 @@ from scripts.agentic_ai.intelligence_models import Candidate
 from scripts.agentic_ai.sync_iocs import FIELDS, ROOT
 from scripts.agentic_ai.enrichment.contextual_evidence import vendor_claim, rdap_context
 from scripts.agentic_ai.enrichment.crossref import aggregate
+from scripts.agentic_ai.enrichment.offline_provider_snapshots import run_candidates
 
-def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_claims.json', rdap_path=None):
+def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_claims.json', rdap_path=None,
+        provider_snapshot=None, snapshot_policy=ROOT / 'config/offline_provider_snapshots.json'):
     if now.utcoffset() is None:
         raise ValueError("timezone required")
     policy = json.loads((ROOT / 'config/crossref_sources.json').read_text())
@@ -91,6 +93,15 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
             key=(item['indicator_type'],item['indicator'],item['framework'])
             if key not in key_index: raise ValueError('unknown RDAP candidate')
             rdap_records.append(rdap_context(Candidate(*key),item['response']))
+    if provider_snapshot is not None:
+        snapshot_results, snapshot_report = run_candidates(
+            [Candidate(r['indicator_type'],r['indicator'],r['framework']) for r in rows],
+            provider_snapshot,snapshot_policy,now)
+    else:
+        snapshot_results=[]
+        snapshot_report={'offline_snapshot_records':0,'candidates_assessed':0,
+            'provider_names':[],'provisional_only':True,
+            'verified_independent_groups':0,'promoted':0,'live_requests':0}
     output.mkdir(parents=True,exist_ok=False)
     with (output/"manifest.jsonl").open("x",encoding="utf-8") as f:
         for r in rows:
@@ -100,6 +111,9 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
             f.write(json.dumps(rec,sort_keys=True)+'\n')
     with (output/'rdap_context.jsonl').open('x',encoding='utf-8') as f:
         for rec in rdap_records:
+            f.write(json.dumps(rec,sort_keys=True)+'\n')
+    with (output/'offline_provider_assessments.jsonl').open('x',encoding='utf-8') as f:
+        for rec in snapshot_results:
             f.write(json.dumps(rec,sort_keys=True)+'\n')
     fields=["indicator_id","indicator","indicator_type","framework","freshness","status","approval_status"]
     with (output/"sentinel_review.csv").open("x",encoding="utf-8",newline="") as f:
@@ -120,7 +134,8 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
         "historical_candidates_with_two_claimed_original_groups":sum(
             len(r['claimed_original_source_groups'])>=2 for r in rows),
         "rdap_context_records":len(rdap_records),"independently_validated":0,
-        "live_requests":0,"promoted":0,"master_modified":False}
+        "live_requests":0,"promoted":0,"master_modified":False,
+        "offline_provider":snapshot_report}
     (output/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     return report
 
@@ -130,6 +145,9 @@ if __name__=="__main__":
     p.add_argument("--output",type=Path,required=True)
     p.add_argument('--claims',type=Path,default=ROOT/'data/agentic-ai/artex_report_claims.json')
     p.add_argument('--rdap-fixtures',type=Path)
+    p.add_argument('--provider-snapshot',type=Path)
+    p.add_argument('--snapshot-policy',type=Path,default=ROOT/'config/offline_provider_snapshots.json')
     p.add_argument('--as-of',default=datetime.now(timezone.utc).isoformat())
     a=p.parse_args()
-    print(json.dumps(run(a.input,a.output,datetime.fromisoformat(a.as_of),a.claims,a.rdap_fixtures)))
+    print(json.dumps(run(a.input,a.output,datetime.fromisoformat(a.as_of),a.claims,a.rdap_fixtures,
+        a.provider_snapshot,a.snapshot_policy)))
