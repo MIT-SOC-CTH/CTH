@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "purpose": "historical review only; no present-day IOC verdict",
+  "reviewed_at": "2026-12-20",
+  "original_independent_claims_verified": 0,
+  "claims": [
+    {
+      "indicator_type": "ipv4",
+      "indicator": "104.194.150.21",
+      "framework": "artex",
+      "source": "Wiz Research",
+      "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+      "report_published": "2026-10-22",
+      "observation_end": null,
+      "source_role": "original_reporting",
+      "origin_group": "wiz-artex-2026-10-22",
+      "passage_reference": "Indicators of Compromise: IP Address 104.194.150.21",
+      "claim": "framework_association"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "167.88.172.97",
+      "framework": "artex",
+      "source": "Wiz Research",
+      "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+      "report_published": "2026-10-22",
+      "observation_end": null,
+      "source_role": "original_reporting",
+      "origin_group": "wiz-artex-2026-10-22",
+      "passage_reference": "Indicators of Compromise: IP Address 167.88.172.97",
+      "claim": "framework_association"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.60",
+      "framework": "artex",
+      "source": "Wiz Research",
+      "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+      "report_published": "2026-10-22",
+      "observation_end": null,
+      "source_role": "secondary_citation_of_microsoft",
+      "origin_group": "microsoft-storm0940-2026-10-21",
+      "passage_reference": "Indicators of Compromise: IP Address 144.172.64.60 - Microsoft attributes to Storm-0940",
+      "claim": "framework_association"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.99",
+      "framework": "artex",
+      "source": "Wiz Research",
+      "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+      "report_published": "2026-10-22",
+      "observation_end": null,
+      "source_role": "secondary_citation_of_microsoft",
+      "origin_group": "microsoft-storm0940-2026-10-21",
+      "passage_reference": "Indicators of Compromise: IP Address 144.172.64.99 - Microsoft attributes to Storm-0940",
+      "claim": "framework_association"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.128",
+      "framework": "artex",
+      "source": "Wiz Research",
+      "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+      "report_published": "2026-10-22",
+      "observation_end": null,
+      "source_role": "secondary_citation_of_microsoft",
+      "origin_group": "microsoft-storm0940-2026-10-21",
+      "passage_reference": "Indicators of Compromise: IP Address 144.172.64.128 - Microsoft attributes to Storm-0940",
+      "claim": "framework_association"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.60",
+      "framework": "artex",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+      "report_published": "2026-10-21",
+      "observation_end": null,
+      "source_role": "published_detection_context",
+      "origin_group": "microsoft-storm0940-2026-10-21",
+      "passage_reference": "ARTEX detections: IPs in reference query",
+      "claim": "framework_association"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.99",
+      "framework": "artex",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+      "report_published": "2026-10-21",
+      "observation_end": "2026-10-14",
+      "source_role": "original_telemetry",
+      "origin_group": "microsoft-storm0940-2026-10-21",
+      "passage_reference": "Password Spraying: October 10-14 2026",
+      "claim": "framework_association"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.128",
+      "framework": "artex",
+      "source": "Microsoft Threat Intelligence",
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+      "report_published": "2026-10-21",
+      "observation_end": null,
+      "source_role": "published_detection_context",
+      "origin_group": "microsoft-storm0940-2026-10-21",
+      "passage_reference": "ARTEX detections: IPs in reference query",
+      "claim": "framework_association"
+    }
+  ]
+}
