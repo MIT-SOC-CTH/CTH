@@ -11,6 +11,9 @@ on:
       - 'tests/test_artex_pilot.py'
       - 'tests/test_original_report_ingest.py'
       - 'tests/test_offline_provider_snapshots.py'
+      - 'tests/test_hunt_review_pack.py'
+      - 'tests/test_behavioral_hunts.py'
+      - 'hunting/**'
 permissions:
   contents: read
 jobs:
