@@ -23,9 +23,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Verify current repository catalog is consistent
+        run: python -m scripts.agentic_ai.catalog_integrity verify --source data/agentic-ai/pending_review.csv --catalog data/agentic-ai/agentic_ai_iocs.csv --status data/agentic-ai/catalog_status.json
       - run: python -m scripts.agentic_ai.operational_sync --previous data/agentic-ai/pending_review.csv --output operational-report
       - name: Generate candidate IOC catalog for the repository
         run: python -m scripts.agentic_ai.publish_candidate_catalog --input operational-report/pending_review.csv --output operational-report/agentic_ai_iocs.csv
+      - name: Generate review catalog status
+        run: python -m scripts.agentic_ai.catalog_integrity generate --source operational-report/pending_review.csv --catalog operational-report/agentic_ai_iocs.csv --status operational-report/catalog_status.json
+      - name: Verify generated catalog status
+        run: python -m scripts.agentic_ai.catalog_integrity verify --source operational-report/pending_review.csv --catalog operational-report/agentic_ai_iocs.csv --status operational-report/catalog_status.json
       - name: Generate platform-neutral candidate feed
         run: python -m scripts.agentic_ai.export_ioc_feed --input operational-report/pending_review.csv --output operational-report/feeds
       - name: Prepare importable unverified Sentinel review CSVs

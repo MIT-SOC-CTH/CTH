@@ -6,6 +6,8 @@ from pathlib import Path
 
 from scripts.agentic_ai.sync_iocs import FIELDS, ROOT
 from scripts.agentic_ai.export_review_watchlist import build
+from scripts.agentic_ai.publish_candidate_catalog import candidate_rows
+from scripts.agentic_ai.operational_sync import read_previous
 
 SNAP = ROOT / "data/agentic-ai/pending_review.csv"
 MASTER = ROOT / "data/agentic-ai/approved_iocs.csv"
@@ -35,23 +37,26 @@ class ReviewWatchlistExportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)
             report = build(SNAP, p / "export")
-            self.assertEqual(report["source_rows"], 2017)
-            self.assertEqual(report["exact_match_candidate_count"], 500)
-            self.assertEqual(report["ip_candidate_count"], 283)
+            catalog = candidate_rows(SNAP)
+            eligible = {(r["indicator_type"], r["indicator"]) for r in catalog}
+            ip_eligible = {k for k in eligible if k[0] in ("ipv4", "ipv6")}
+            self.assertEqual(report["source_rows"], len(read_previous(SNAP)))
+            self.assertEqual(report["exact_match_candidate_count"], len(eligible))
+            self.assertEqual(report["ip_candidate_count"], len(ip_eligible))
             self.assertEqual(report["watchlist_search_key_column"], "Indicator")
             self.assertEqual(report["analyst_approved"], 0)
             self.assertEqual(report["promoted"], 0)
             self.assertFalse(report["azure_deployed"])
             with (p / "export/sentinel_review_iocs.csv").open(newline="",encoding="utf-8") as f:
                 items = list(csv.DictReader(f))
-            self.assertEqual(len(items), 500)
-            self.assertEqual(len({r["Indicator"] for r in items}), 500)
+            self.assertEqual(len(items), len(eligible))
+            self.assertEqual(len({(r["IndicatorType"], r["Indicator"]) for r in items}), len(eligible))
             self.assertTrue(all(r["VerificationStatus"] == "unverified_pending_review"
                                 and r["Maliciousness"] == "unknown"
                                 and r["RecommendedAction"] == "review_only" for r in items))
             with (p / "export/sentinel_review_ips.csv").open(newline="",encoding="utf-8") as f:
                 ip_items = list(csv.DictReader(f))
-            self.assertEqual(len(ip_items), 283)
+            self.assertEqual(len(ip_items), len(ip_eligible))
             self.assertTrue(all(r["IndicatorType"] in ("ipv4","ipv6") for r in ip_items))
             self.assertEqual(MASTER.read_bytes(), before)
             self.assertEqual(SNAP.read_bytes(), source_before)

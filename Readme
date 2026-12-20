@@ -21,3 +21,7 @@ No IOCs have yet been independently approved.
 
 See [IOC repository release and refresh instructions](docs/review-ioc-watchlist-release.md)
 for the manual workflow, CSV/JSONL downloads, source tracking and review gates.
+
+A machine-readable [catalog status](data/agentic-ai/catalog_status.json) records
+counts and Git blob checksums for the pinned source snapshot and candidate
+catalog. It must match both CSVs before the repository update is published.

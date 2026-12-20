@@ -1,0 +1,24 @@
+{
+  "approved_count_in_catalog": 0,
+  "approved_registry_file": "data/agentic-ai/approved_iocs.csv",
+  "auto_promote": false,
+  "catalog_file": "data/agentic-ai/agentic_ai_iocs.csv",
+  "catalog_git_blob_sha1": "3f77860e4089ff691c0f8e27cc5fd15bc9698d00",
+  "catalog_record_count": 500,
+  "indicator_type_counts": {
+    "domain": 90,
+    "ipv4": 282,
+    "ipv6": 1,
+    "md5": 20,
+    "sha256": 49,
+    "url": 58
+  },
+  "maliciousness": "unknown",
+  "public_ip_count": 283,
+  "reported_date_is_last_seen": false,
+  "schema_version": 1,
+  "source_file": "data/agentic-ai/pending_review.csv",
+  "source_git_blob_sha1": "0062ef00411047a26432ab2c40d4a029373ab8d0",
+  "source_record_count": 2017,
+  "status": "unverified_pending_review"
+}
