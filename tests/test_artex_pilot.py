@@ -1,0 +1,90 @@
+"""Offline end-to-end test using the actual, pinned ARTEX review snapshot."""
+import csv
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from scripts.agentic_ai.sync_iocs import ROOT
+from scripts.agentic_ai.enrichment.artex_pilot import run
+
+AS_OF = datetime(2026, 12, 20, tzinfo=timezone.utc)
+SOURCE = ROOT / "data/agentic-ai/pending_review.csv"
+CLAIMS = ROOT / "data/agentic-ai/artex_report_claims.json"
+
+
+class ArtexPilotTests(unittest.TestCase):
+    def test_pinned_artifact_end_to_end(self):
+        before = SOURCE.read_bytes()
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            report = run(SOURCE, base / "pilot", AS_OF)
+            self.assertEqual(report["candidates"], 384)
+            self.assertEqual(report["curated_report_references"], 8)
+            self.assertEqual(report["referenced_candidates"], 5)
+            self.assertEqual(report["historical_report_references"], 8)
+            self.assertEqual(report["rdap_context_records"], 0)
+            self.assertEqual(report["live_requests"], 0)
+            self.assertEqual(report["independently_validated"], 0)
+            self.assertEqual(report["promoted"], 0)
+            self.assertFalse(report["master_modified"])
+            manifest = [json.loads(x) for x in (base / "pilot/manifest.jsonl").read_text().splitlines()]
+            evidence = [json.loads(x) for x in (base / "pilot/vendor_evidence.jsonl").read_text().splitlines()]
+            self.assertEqual(len(manifest), 384)
+            self.assertEqual(len(evidence), 8)
+            self.assertTrue(all(r["status"] == "pending_review" for r in manifest))
+            self.assertTrue(all(r["independent_verified_groups"] == 0 for r in manifest))
+            self.assertTrue(all(not r["active_evidence_ids"] for r in manifest))
+            self.assertTrue(all(r["freshness"] == "historical" for r in evidence))
+            self.assertEqual(sum(r["source_role"] == "secondary_citation_of_microsoft" for r in evidence), 3)
+            with (base / "pilot/sentinel_review.csv").open(newline="") as f:
+                review = list(csv.DictReader(f))
+            self.assertTrue(review)
+            self.assertTrue(all(r["status"] == "pending_review" for r in review))
+            for fname in ("sentinel_historical_ip.kql", "defender_historical_ip.kql"):
+                content = (base / "pilot" / fname).read_text()
+                self.assertIn("HUNT ONLY", content)
+                self.assertIn("144.172.64.99", content)
+            self.assertEqual(SOURCE.read_bytes(), before)
+            with self.assertRaises(FileExistsError):
+                run(SOURCE, base / "pilot", AS_OF)
+
+    def test_rdap_fixture_is_context_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            fixture = base / "rdap.jsonl"
+            fixture.write_text(json.dumps({
+                "indicator_type": "ipv4", "indicator": "144.172.64.99",
+                "framework": "artex", "response": {
+                    "objectClassName": "ip network",
+                    "startAddress": "144.172.64.0",
+                    "endAddress": "144.172.64.255", "handle": "TEST-NET"
+                }}) + "\n")
+            report = run(SOURCE, base / "pilot", AS_OF, rdap_path=fixture)
+            self.assertEqual(report["rdap_context_records"], 1)
+            self.assertEqual(report["independently_validated"], 0)
+            rdap = json.loads((base / "pilot/rdap_context.jsonl").read_text().strip())
+            self.assertEqual(rdap["maliciousness"], "unknown")
+            self.assertEqual(rdap["match_scope"], "containing_range")
+
+    def test_unmatched_report_claim_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            refs = json.loads(CLAIMS.read_text())
+            refs["claims"][0]["indicator"] = "203.0.113.99"
+            temp_claims = base / "claims.json"
+            temp_claims.write_text(json.dumps(refs))
+            with self.assertRaisesRegex(ValueError, "not in ARTEX dataset"):
+                run(SOURCE, base / "out", AS_OF, claims_path=temp_claims)
+            self.assertFalse((base / "out").exists())
+
+    def test_future_source_claim_fails_closed(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            refs = json.loads(CLAIMS.read_text())
+            refs["claims"][0]["report_published"] = "2099-01-01"
+            temp_claims = base / "claims.json"
+            temp_claims.write_text(json.dumps(refs))
+            with self.assertRaisesRegex(ValueError, "future source"):
+                run(SOURCE, base / "out", AS_OF, claims_path=temp_claims)
