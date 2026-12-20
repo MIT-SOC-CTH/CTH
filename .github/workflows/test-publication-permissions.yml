@@ -12,9 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   smoke:
-    if: >-
-      github.ref == 'refs/heads/feature/agentic-operational-mvp' &&
-      github.event.head_commit.message == 'test: execute one-shot publication smoke'
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
