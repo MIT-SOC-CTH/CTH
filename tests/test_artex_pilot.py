@@ -47,7 +47,7 @@ class ArtexPilotTests(unittest.TestCase):
             self.assertTrue(all(not r["active_evidence_ids"] for r in manifest))
             self.assertTrue(all(r["freshness"] == "historical" for r in evidence))
             self.assertEqual(sum(r["source_role"] == "secondary_citation_of_microsoft" for r in evidence), 3)
-            self.assertEqual(sum(r["source_role"] == "original_telemetry_correlated" for r in evidence), 3)
+            self.assertEqual(sum(r["source_role"] == "original_telemetry_correlated" for r in evidence), 6)
             with (base / "pilot/sentinel_review.csv").open(newline="") as f:
                 review = list(csv.DictReader(f))
             self.assertTrue(review)
@@ -85,7 +85,7 @@ class ArtexPilotTests(unittest.TestCase):
             refs["claims"][0]["indicator"] = "203.0.113.99"
             temp_claims = base / "claims.json"
             temp_claims.write_text(json.dumps(refs))
-            with self.assertRaisesRegex(ValueError, "not in ARTEX dataset"):
+            with self.assertRaisesRegex(ValueError, "not an ARTEX review candidate"):
                 run(SOURCE, base / "out", AS_OF, claims_path=temp_claims)
             self.assertFalse((base / "out").exists())
 
@@ -96,7 +96,7 @@ class ArtexPilotTests(unittest.TestCase):
             refs["claims"][0]["report_published"] = "2099-01-01"
             temp_claims = base / "claims.json"
             temp_claims.write_text(json.dumps(refs))
-            with self.assertRaisesRegex(ValueError, "future source"):
+            with self.assertRaisesRegex(ValueError, "publication date mismatch"):
                 run(SOURCE, base / "out", AS_OF, claims_path=temp_claims)
 
     def test_licensed_provider_fixture_remains_historical_and_unapproved(self):
