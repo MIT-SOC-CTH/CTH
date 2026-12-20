@@ -16,14 +16,15 @@ if [ -n "$expected" ]; then
   test "$(git rev-list --parents -n 1 "$expected" | wc -w)" -eq 2
   while IFS= read -r path; do
     case "$path" in
-      data/agentic-ai/pending_review.csv|data/agentic-ai/candidate_state.json) ;;
+      data/agentic-ai/pending_review.csv|data/agentic-ai/candidate_state.json|data/agentic-ai/agentic_ai_iocs.csv) ;;
       *) exit 1 ;;
     esac
   done < <(git diff-tree --no-commit-id --name-only -r "$expected")
 fi
 cp operational-report/pending_review.csv data/agentic-ai/pending_review.csv
 cp operational-report/candidate_state.json data/agentic-ai/candidate_state.json
-git add -- data/agentic-ai/pending_review.csv data/agentic-ai/candidate_state.json
+cp operational-report/agentic_ai_iocs.csv data/agentic-ai/agentic_ai_iocs.csv
+git add -- data/agentic-ai/pending_review.csv data/agentic-ai/candidate_state.json data/agentic-ai/agentic_ai_iocs.csv
 if git diff --cached --quiet; then
   echo unchanged
   exit 0
