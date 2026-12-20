@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "network_enabled": false,
+  "auto_promote": false,
+  "framework_threshold": 80,
+  "malicious_threshold": 80,
+  "minimum_independent_groups": 2,
+  "eligible_types": [
+    "ipv4",
+    "ipv6",
+    "domain",
+    "url",
+    "sha256",
+    "md5"
+  ],
+  "weights": {
+    "primary": 60,
+    "corroborating": 40
+  },
+  "require_analyst_review": true
+}
