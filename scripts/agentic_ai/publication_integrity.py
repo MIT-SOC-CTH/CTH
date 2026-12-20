@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-FILES = ("pending_review.csv", "candidate_state.json")
+FILES = ("pending_review.csv", "candidate_state.json", "agentic_ai_iocs.csv")
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
