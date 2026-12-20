@@ -78,6 +78,14 @@ def main():
     if len(raw)>10_000_000:
         raise ValueError("snapshot too large")
     prepare(raw,previous,a.output)
+    # Replay the exact downloaded bytes against the prepared baseline.
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        replay = Path(tmp)/"replay"
+        result = prepare(raw,read_previous(a.output/"pending_review.csv"),replay)
+        if result["changed"] or (replay/"pending_review.csv").read_bytes() != (a.output/"pending_review.csv").read_bytes():
+            raise RuntimeError("identical snapshot replay failed")
+        (a.output/"replay.json").write_text(json.dumps(result,indent=2)+"\n")
 
 if __name__=="__main__":
     main()
