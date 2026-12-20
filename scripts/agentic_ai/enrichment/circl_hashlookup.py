@@ -5,7 +5,7 @@ from scripts.agentic_ai.intelligence_models import Evidence, utc_now
 from scripts.agentic_ai.intelligence_provider import Provider
 from scripts.agentic_ai.enrichment.license_policy import authorize
 from scripts.agentic_ai.enrichment.http_client import lookup_hash
-from scripts.agentic_ai.enrichment.rate_limiter import BudgetExhausted
+from scripts.agentic_ai.enrichment.rate_limiter import BudgetExhausted, CooldownActive
 from scripts.agentic_ai.validate_iocs import normalize
 
 class CIRCL(Provider):
@@ -34,6 +34,8 @@ class CIRCL(Provider):
         try:
             self.limiter.acquire()
             status, raw = self.transport(kind,value)
+        except CooldownActive:
+            return evidence("rate_limited")
         except BudgetExhausted:
             return evidence("budget_exhausted")
         except (OSError, TimeoutError):
@@ -41,9 +43,11 @@ class CIRCL(Provider):
         except ValueError:
             return evidence("invalid_response")
         if status == 429:
+            self.limiter.cooldown()
             self.stopped = True
             return evidence("rate_limited")
         if status in (401,403):
+            self.limiter.cooldown()
             self.stopped = True
             return evidence("authentication_failed")
         if status == 404:
