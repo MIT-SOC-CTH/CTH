@@ -8,7 +8,7 @@ from urllib.request import urlopen
 from scripts.agentic_ai.sync_iocs import parse, write_csv, FIELDS
 
 URL = "https://raw.githubusercontent.com/ThreatDefence/agentic-attack-detections/main/iocs/indicators.csv"
-MASTER = Path("data/agentic-ai/agentic_ai_iocs.csv")
+MASTER = Path("data/agentic-ai/approved_iocs.csv")
 
 def identity(row):
     return tuple(row[k] for k in ("indicator_type", "indicator", "framework"))
