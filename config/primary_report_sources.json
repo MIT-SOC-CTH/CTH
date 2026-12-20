@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "network_enabled": false,
+  "auto_promote": false,
+  "publication_mode": "historical_citation_metadata_only",
+  "minimum_original_source_groups": 2,
+  "max_report_claims": 100,
+  "sources": {
+    "Microsoft Threat Intelligence": {
+      "enabled": true,
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/10/21/storm-0940-uses-artex-agentic-ai-connectwise-supply-chain-compromise/",
+      "report_published": "2026-10-21",
+      "origin_group": "microsoft-storm0940-2026-10-21",
+      "allowed_roles": [
+        "original_telemetry",
+        "published_detection_context"
+      ],
+      "secondary_references": {},
+      "attribution": "Microsoft Threat Intelligence",
+      "body_redistribution_allowed": false
+    },
+    "Wiz Research": {
+      "enabled": true,
+      "source_url": "https://www.wiz.io/blog/artex-in-the-wild-storm-0940-expands-targeting-of-it-and-software-vendors",
+      "report_published": "2026-10-22",
+      "origin_group": "wiz-artex-2026-10-22",
+      "allowed_roles": [
+        "original_reporting",
+        "secondary_citation_of_microsoft"
+      ],
+      "secondary_references": {
+        "secondary_citation_of_microsoft": "microsoft-storm0940-2026-10-21"
+      },
+      "attribution": "Wiz Research",
+      "body_redistribution_allowed": false
+    },
+    "Okta Threat Intelligence": {
+      "enabled": true,
+      "source_url": "https://www.okta.com/en-se/blog/threat-intelligence/agentic-attack-tools-used-to-accelerate-reconnaissance-of-identi/",
+      "report_published": "2026-11-06",
+      "origin_group": "okta-identity-2026-11-06",
+      "allowed_roles": [
+        "original_telemetry_correlated"
+      ],
+      "secondary_references": {},
+      "attribution": "Okta Threat Intelligence",
+      "body_redistribution_allowed": false
+    },
+    "Expel": {
+      "enabled": true,
+      "source_url": "https://expel.com/blog/storm-0940-artex-attacks-connectwise-app-abuse-and-okta-sign-ups/",
+      "report_published": "2026-10-21",
+      "origin_group": "expel-okta-customer-2026-10-21",
+      "allowed_roles": [
+        "original_telemetry_correlated"
+      ],
+      "secondary_references": {},
+      "attribution": "Expel",
+      "body_redistribution_allowed": false
+    },
+    "Huntress": {
+      "enabled": true,
+      "source_url": "https://www.huntress.com/blog/vendor-credential-enables-unauthorized-access",
+      "report_published": "2026-10-16",
+      "origin_group": "huntress-connectwise-2026-10",
+      "allowed_roles": [
+        "original_telemetry_correlated"
+      ],
+      "secondary_references": {},
+      "attribution": "Huntress",
+      "body_redistribution_allowed": false
+    }
+  }
+}
