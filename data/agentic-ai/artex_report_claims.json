@@ -107,6 +107,48 @@
       "origin_group": "microsoft-storm0940-2026-10-21",
       "passage_reference": "ARTEX detections: IPs in reference query",
       "claim": "framework_association"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.60",
+      "framework": "artex",
+      "source": "Okta Threat Intelligence",
+      "source_url": "https://www.okta.com/en-se/blog/threat-intelligence/agentic-attack-tools-used-to-accelerate-reconnaissance-of-identi/",
+      "report_published": "2026-11-06",
+      "observation_end": "2026-10-23",
+      "source_role": "original_telemetry_correlated",
+      "origin_group": "okta-identity-2026-11-06",
+      "passage_reference": "The Storm-0940 connection: independent Okta activity from October 9-23 using 144.172.64.60",
+      "claim": "historical_infrastructure_overlap",
+      "framework_attribution_limit": "Okta cannot independently attribute all activity to ARTEX"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.99",
+      "framework": "artex",
+      "source": "Okta Threat Intelligence",
+      "source_url": "https://www.okta.com/en-se/blog/threat-intelligence/agentic-attack-tools-used-to-accelerate-reconnaissance-of-identi/",
+      "report_published": "2026-11-06",
+      "observation_end": "2026-10-23",
+      "source_role": "original_telemetry_correlated",
+      "origin_group": "okta-identity-2026-11-06",
+      "passage_reference": "The Storm-0940 connection: independent Okta activity from October 9-23 using 144.172.64.99",
+      "claim": "historical_infrastructure_overlap",
+      "framework_attribution_limit": "Okta cannot independently attribute all activity to ARTEX"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.128",
+      "framework": "artex",
+      "source": "Okta Threat Intelligence",
+      "source_url": "https://www.okta.com/en-se/blog/threat-intelligence/agentic-attack-tools-used-to-accelerate-reconnaissance-of-identi/",
+      "report_published": "2026-11-06",
+      "observation_end": "2026-10-23",
+      "source_role": "original_telemetry_correlated",
+      "origin_group": "okta-identity-2026-11-06",
+      "passage_reference": "The Storm-0940 connection: independent Okta activity from October 9-23 using 144.172.64.128",
+      "claim": "historical_infrastructure_overlap",
+      "framework_attribution_limit": "Okta cannot independently attribute all activity to ARTEX"
     }
   ]
 }
