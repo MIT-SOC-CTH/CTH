@@ -77,3 +77,33 @@ class TestOSINT(unittest.TestCase):
             self.assertEqual(export_evidence(Path(d)/"out",[e],self.config),1)
             self.config["providers"]["circl_hashlookup"]["redistribution_allowed"]=False
             self.assertEqual(export_evidence(Path(d)/"blocked",[e],self.config),0)
+
+    def test_documented_hash_fields(self):
+        # Synthetic fixtures based on CIRCL API response documentation.
+        vectors = [
+            ("md5","a"*32,b'{"MD5":"'+b'A'*32+b'"}'),
+            ("sha1","b"*40,b'{"SHA-1":"'+b'B'*40+b'"}'),
+            ("sha256","c"*64,b'{"SHA-256":"'+b'C'*64+b'"}'),
+        ]
+        for kind,value,raw in vectors:
+            with self.subTest(kind=kind):
+                e=self.provider(200,raw).lookup(Candidate(kind,value,"fixture"))
+                self.assertEqual(e.result,"known_file")
+                self.assertEqual(e.matched_indicator,value)
+                self.assertEqual(e.match_scope,"exact")
+                self.assertEqual(e.verification_status,"pending")
+
+    def test_reject_invalid_schema_all_hashes(self):
+        for kind,field,size in [("md5","MD5",32),("sha1","SHA-1",40),("sha256","SHA-256",64)]:
+            value="a"*size
+            c=Candidate(kind,value,"fixture")
+            bad=[b'{',b'[]',b'null',b'{}',json.dumps({field:123}).encode(),
+                 json.dumps({field:"b"*size}).encode(),
+                 json.dumps({"nested":{field:value}}).encode()]
+            if kind!="md5":
+                bad.append(json.dumps({kind.upper():value}).encode())
+            for raw in bad:
+                with self.subTest(kind=kind,raw=raw):
+                    e=self.provider(200,raw).lookup(c)
+                    self.assertEqual(e.result,"invalid_response")
+                    self.assertEqual(e.match_scope,"")
