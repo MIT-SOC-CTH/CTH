@@ -11,6 +11,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
+    outputs:
+      manifest_digest: ${{ steps.seal.outputs.digest }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -23,6 +25,9 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_*.py'
       - run: python -m scripts.agentic_ai.operational_sync --previous data/agentic-ai/pending_review.csv --output operational-report
       - run: git diff --exit-code -- data/agentic-ai/agentic_ai_iocs.csv config/
+      - name: Seal publication files
+        id: seal
+        run: echo "digest=$(python -m scripts.agentic_ai.publication_integrity seal operational-report)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: operational-review-report
@@ -44,12 +49,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh run download "$GITHUB_RUN_ID" -n operational-review-report -D operational-report
+      - name: Verify prepared snapshot
+        env:
+          EXPECTED_DIGEST: ${{ needs.prepare.outputs.manifest_digest }}
+        run: python -m scripts.agentic_ai.publication_integrity verify operational-report --expected "$EXPECTED_DIGEST"
       - name: Publish review branch
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          git fetch origin main
+          git fetch origin refs/heads/main:refs/remotes/origin/main
           test "$(git rev-parse origin/main)" = "$GITHUB_SHA"
           branch=automation/agentic-ioc-review
           remote=$(git ls-remote --heads origin "$branch")
