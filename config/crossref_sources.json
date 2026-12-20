@@ -36,10 +36,16 @@
       "status": "pending_license"
     },
     "feodo_tracker": {
-      "status": "pending_feed_verification"
+      "status": "deferred_empty_feed",
+      "url": "https://feodotracker.abuse.ch/faq/",
+      "commercial_use": "permitted",
+      "enabled": false
     },
     "sslbl": {
-      "status": "pending_feed_verification"
+      "status": "retiring",
+      "retirement_date": "2027-02-02",
+      "url": "https://abuse.ch/blog/sslbl-is-being-retired/",
+      "enabled": false
     },
     "vendor_reports": {
       "status": "manual_review"
