@@ -1,5 +1,7 @@
 """Pure lifecycle transition; Git commits provide durable atomic publication."""
 import json
+import os
+import tempfile
 from pathlib import Path
 from datetime import datetime
 from scripts.agentic_ai.intelligence_models import stable_id
@@ -21,6 +23,8 @@ def transition(state, rows, digest, observed):
         raise ValueError("timezone required")
     if state["manifest"] and observed < state["manifest"]["observed_at"]:
         raise ValueError("observation out of order")
+    if state["manifest"] and state["manifest"]["snapshot_sha256"] == digest:
+        observed=state["manifest"]["observed_at"]
     state=json.loads(json.dumps(state))
     groups={}
     for row in rows:
@@ -52,6 +56,10 @@ def transition(state, rows, digest, observed):
             state["candidates"][aid]=new
         if event!="unchanged":
             state["history"].append({"association_id":aid,"event":event,"observed_at":observed,"snapshot_sha256":digest})
+    if state["manifest"] and state["manifest"]["snapshot_sha256"] == digest:
+        # Identical accepted snapshot: retain observation timestamps to avoid PR churn.
+        if any(x["observed_at"] == observed for x in state["history"] if x["snapshot_sha256"] != digest):
+            raise ValueError("inconsistent snapshot")
     state["manifest"]={"source":"threatdefence","snapshot_sha256":digest,"observed_at":observed,"active":len(groups)}
     return state
 
@@ -64,5 +72,18 @@ def prepare_state(csv_path, report_path, baseline, output, observed):
     state=transition(old,rows,report["snapshot_sha256"],observed)
     if transition(state,rows,report["snapshot_sha256"],observed)!=state:
         raise RuntimeError("state replay not idempotent")
-    output.write_text(json.dumps(state,sort_keys=True,separators=(",",":"))+"\n")
+    atomic_write(output, json.dumps(state,sort_keys=True,separators=(",",":"))+"\n")
     return {"active":state["manifest"]["active"],"historical":len(state["candidates"]),"evidence":len(state["evidence"]),"events":len(state["history"]),"idempotent":True,"promoted":0}
+
+
+def atomic_write(path, content):
+    fd, name = tempfile.mkstemp(dir=path.parent, prefix=".candidate-")
+    try:
+        with os.fdopen(fd,"w",encoding="utf-8") as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(name,path)
+    finally:
+        if os.path.exists(name):
+            os.unlink(name)
