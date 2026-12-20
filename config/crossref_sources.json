@@ -1,0 +1,48 @@
+{
+  "network_enabled": false,
+  "auto_promote": false,
+  "reviewed_at": "2026-12-20",
+  "sources": {
+    "circl_hashlookup": {
+      "status": "eligible_context_only",
+      "types": [
+        "md5",
+        "sha1",
+        "sha256"
+      ],
+      "url": "https://www.circl.lu/services/hashlookup/"
+    },
+    "virustotal": {
+      "status": "blocked_free_business_use",
+      "url": "https://docs.virustotal.com/reference/public-vs-premium-api"
+    },
+    "abuseipdb": {
+      "status": "blocked_free_commercial_use",
+      "url": "https://www.abuseipdb.com/legal.html"
+    },
+    "threatfox": {
+      "status": "pending_license"
+    },
+    "urlhaus": {
+      "status": "pending_license"
+    },
+    "malwarebazaar": {
+      "status": "pending_license"
+    },
+    "otx": {
+      "status": "pending_license"
+    },
+    "greynoise": {
+      "status": "pending_license"
+    },
+    "feodo_tracker": {
+      "status": "pending_feed_verification"
+    },
+    "sslbl": {
+      "status": "pending_feed_verification"
+    },
+    "vendor_reports": {
+      "status": "manual_review"
+    }
+  }
+}
