@@ -56,7 +56,8 @@ jobs:
           expected=$(printf '%s' "$remote" | cut -f1)
           pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
           cp operational-report/pending_review.csv data/agentic-ai/pending_review.csv
-          git add -- data/agentic-ai/pending_review.csv
+          cp operational-report/candidate_state.json data/agentic-ai/candidate_state.json
+          git add -- data/agentic-ai/pending_review.csv data/agentic-ai/candidate_state.json
           if git diff --cached --quiet; then
             if [ -n "$pr" ]; then gh pr close "$pr" --comment "Upstream matches current main snapshot."; fi
             exit 0
