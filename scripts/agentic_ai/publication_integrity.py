@@ -1,10 +1,10 @@
-"""Bind the two publishable files to a trusted prepare-job manifest digest."""
+"""Bind four publishable review files to a trusted digest."""
 import argparse
 import hashlib
 import json
 from pathlib import Path
 
-FILES = ("pending_review.csv", "candidate_state.json", "agentic_ai_iocs.csv")
+FILES = ("pending_review.csv", "candidate_state.json", "agentic_ai_iocs.csv", "catalog_status.json")
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
