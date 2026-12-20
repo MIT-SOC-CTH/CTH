@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "id": "threatdefence",
+      "repository": "ThreatDefence/agentic-attack-detections",
+      "branch": "main",
+      "file_path": "iocs/indicators.csv",
+      "enabled": true,
+      "auto_trust": false
+    }
+  ]
+}
