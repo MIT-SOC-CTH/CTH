@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 
-RESULTS = {"malicious", "benign", "not_found", "rate_limited", "unavailable", "unsupported", "association", "contradicted"}
+RESULTS = {"malicious", "benign", "not_found", "rate_limited", "unavailable", "unsupported", "association", "contradicted", "known_file", "related_indicator", "authentication_failed", "license_blocked", "budget_exhausted", "invalid_response"}
 
 def utc_now():
     return datetime.now(timezone.utc)
@@ -35,6 +35,18 @@ class Evidence:
     redistribution_allowed: bool = False
     verification_status: str = "pending"
 
+    queried_indicator: str = ""
+    matched_indicator: str = ""
+    match_scope: str = ""
+    data_license: str = ""
+    attribution: str = ""
+    license_reviewed_at: str = ""
+    response_sha256: str = ""
+    provider_record_id: str = ""
+    provider_confidence: str = ""
+    provider_status: str = ""
+    origin_reference: str = ""
+
     def __post_init__(self):
         if self.result not in RESULTS or not self.provider or not self.indicator_id:
             raise ValueError("invalid evidence")
@@ -49,5 +61,5 @@ class Evidence:
     def record(self):
         data = asdict(self)
         data["evidence_id"] = stable_id(data)
-        data["schema_version"] = 2
+        data["schema_version"] = 3
         return data

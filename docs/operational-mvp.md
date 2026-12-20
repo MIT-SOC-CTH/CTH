@@ -1,0 +1,5 @@
+# Operational MVP 1
+
+The IOC review workflow prepares one upstream snapshot per execution, compares evidence sets against the accepted main review CSV, retains provenance for unchanged rows, and uploads the prepared CSV and change report. PR runs are read-only. Production publication is main-only and uses the same artifact, a shared production concurrency group, a main-head check and explicit force-with-lease on the bot-owned branch. Never place analyst edits on that branch. A no-change run closes a stale review PR.
+
+The 20% valid-record decline guard is a provisional safety heuristic, not a completeness guarantee. Failures before preparation leave accepted state untouched. Review artifacts expire after seven days. Persistent lifecycle state, reappearance tracking, analyst approval, exports and production permission verification are MVP follow-ups. Other inherited CI workflows may independently fetch upstream for regression tests. No enrichment or automatic promotion is enabled. Do not open untrusted CSV directly in spreadsheet software.
