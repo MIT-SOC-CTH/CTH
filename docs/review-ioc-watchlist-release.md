@@ -68,3 +68,32 @@ python -m scripts.agentic_ai.export_ioc_feed \
   --output /tmp/review-feed
 python -m unittest discover -s tests -p 'test_*.py'
 ```
+
+## Machine-readable catalog status and drift verification
+
+The committed [`catalog_status.json`](../data/agentic-ai/catalog_status.json)
+summarizes the **exact version published on this branch**: source record
+count, candidate count, public IP count, type breakdown and Git blob hashes
+for the committed source snapshot and IOC catalog. It also declares
+`unverified_pending_review`, `unknown` maliciousness, and that
+`reported` is **not** a last-seen timestamp.
+
+Validate the repository locally without external API requests:
+
+```bash
+python -m scripts.agentic_ai.catalog_integrity verify \
+  --source data/agentic-ai/pending_review.csv \
+  --catalog data/agentic-ai/agentic_ai_iocs.csv \
+  --status data/agentic-ai/catalog_status.json
+```
+
+When upstream data changes, the workflow creates and seals a replacement
+status alongside the updated snapshot, catalog and candidate state. The bot
+PR must update all four files together. A changed source with a stale or
+tampered catalog will fail verification; hard-coded historical candidate
+counts no longer block legitimate additions or removals.
+
+**Reminder:** A successful refresh only confirms format and provenance
+tracking, not maliciousness. Human review is required before any indication
+may enter the separate approved registry. GitHub's scheduled trigger is
+still under investigation; manually run the workflow if needed.
