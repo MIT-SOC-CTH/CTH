@@ -1,5 +1,4 @@
 """Fixed HTTPS endpoint, no redirects, no candidate URL fetching."""
-import json
 import re
 from urllib.request import build_opener, HTTPRedirectHandler, Request, ProxyHandler
 from urllib.error import HTTPError
@@ -16,6 +15,12 @@ def lookup_hash(kind, value):
     opener = build_opener(ProxyHandler({}), NoRedirect())
     try:
         with opener.open(Request(url, headers={"Accept":"application/json","User-Agent":"CTH-Hashlookup/2.2"}), timeout=15) as response:
+            if response.geturl() != url:
+                raise ValueError("unexpected response URL")
+            if response.headers.get("Content-Encoding","identity").lower() != "identity":
+                raise ValueError("unexpected encoding")
+            if response.headers.get_content_type() != "application/json":
+                raise ValueError("unexpected content type")
             raw = response.read(262145)
             if len(raw)>262144:
                 raise ValueError("oversized response")
