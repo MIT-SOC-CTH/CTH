@@ -1,0 +1,38 @@
+name: ARTEX cross-reference pilot (offline)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/artex-pilot-review.yml'
+      - 'scripts/agentic_ai/**'
+      - 'data/agentic-ai/artex_report_claims.json'
+      - 'data/agentic-ai/pending_review.csv'
+      - 'tests/test_artex_pilot.py'
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Test actual pinned ARTEX snapshot
+        run: python -m unittest discover -s tests -p 'test_artex_pilot.py' -v
+      - name: Produce reproducible historical-review files
+        run: |
+          python -m scripts.agentic_ai.enrichment.artex_pilot \
+            --input data/agentic-ai/pending_review.csv \
+            --output artex-pilot-results \
+            --as-of 2026-12-20T00:00:00+00:00
+      - name: Verify approved master remains unchanged
+        run: git diff --exit-code -- data/agentic-ai/agentic_ai_iocs.csv config/
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: artex-historical-review-only
+          path: artex-pilot-results/
+          retention-days: 7
+          if-no-files-found: error
