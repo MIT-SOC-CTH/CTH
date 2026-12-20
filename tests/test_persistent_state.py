@@ -39,3 +39,37 @@ class StateTests(unittest.TestCase):
         self.assertEqual(set(a["evidence"]),set(b["evidence"]))
         self.assertEqual(set(a["candidates"]),set(b["candidates"]))
         self.assertEqual(a["history"],b["history"])
+
+    def test_identical_later_observation(self):
+        rows=parse(snapshot(["192.0.2.1"]))
+        a=transition(empty(),rows,"a",T)
+        self.assertEqual(transition(a,rows,"a",U),a)
+
+    def test_atomic_recovery(self):
+        from unittest.mock import patch
+        from scripts.agentic_ai.persistent_state import atomic_write
+        with TemporaryDirectory() as d:
+            p=Path(d)/"state.json"
+            atomic_write(p,"old")
+            with patch("scripts.agentic_ai.persistent_state.os.replace",side_effect=OSError("interrupted")):
+                with self.assertRaises(OSError):
+                    atomic_write(p,"new")
+            self.assertEqual(p.read_text(),"old")
+            self.assertEqual(list(Path(d).iterdir()),[p])
+            atomic_write(p,"new")
+            self.assertEqual(p.read_text(),"new")
+
+    def test_decision_preservation(self):
+        from scripts.agentic_ai.persistent_state import prepare_state
+        from scripts.agentic_ai.sync_iocs import write_csv
+        with TemporaryDirectory() as d:
+            p=Path(d)
+            ledger=p/"analyst_decisions.jsonl"
+            ledger.write_text('{"decision":"rejected"}\n')
+            rows=parse(snapshot(["192.0.2.1"]))
+            write_csv(p/"pending.csv",rows)
+            (p/"report.json").write_text(json.dumps({"master_unchanged":True,"promoted":0,"snapshot_sha256":"a"}))
+            prepare_state(p/"pending.csv",p/"report.json",p/"missing.json",p/"state.json",T)
+            prepare_state(p/"pending.csv",p/"report.json",p/"state.json",p/"next.json",U)
+            self.assertEqual((p/"state.json").read_bytes(),(p/"next.json").read_bytes())
+            self.assertEqual(ledger.read_text(),'{"decision":"rejected"}\n')
