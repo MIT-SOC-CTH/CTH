@@ -11,6 +11,7 @@ from scripts.agentic_ai.enrichment.contextual_evidence import vendor_claim, rdap
 from scripts.agentic_ai.enrichment.crossref import aggregate
 from scripts.agentic_ai.enrichment.original_report_ingest import audit_references
 from scripts.agentic_ai.enrichment.offline_provider_snapshots import run_candidates
+from scripts.agentic_ai.enrichment.hunt_review_pack import build as build_hunt_review, focused_queries
 
 def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_claims.json', rdap_path=None,
         provider_snapshot=None, snapshot_policy=ROOT / 'config/offline_provider_snapshots.json',
@@ -105,6 +106,8 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
         snapshot_report={'offline_snapshot_records':0,'candidates_assessed':0,
             'provider_names':[],'provisional_only':True,
             'verified_independent_groups':0,'promoted':0,'live_requests':0}
+    review_queue, focused_ips, review_summary = build_hunt_review(rows, original_records, now)
+    focused_sentinel, focused_defender, hunt_metadata = focused_queries(focused_ips)
     output.mkdir(parents=True,exist_ok=False)
     with (output/"manifest.jsonl").open("x",encoding="utf-8") as f:
         for r in rows:
@@ -121,6 +124,12 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
     with (output/'offline_provider_assessments.jsonl').open('x',encoding='utf-8') as f:
         for rec in snapshot_results:
             f.write(json.dumps(rec,sort_keys=True)+'\n')
+    with (output/'analyst_review_queue.jsonl').open('x',encoding='utf-8') as f:
+        for rec in review_queue:
+            f.write(json.dumps(rec,sort_keys=True)+'\n')
+    (output/'sentinel_correlated_historical_ips.kql').write_text(focused_sentinel,encoding='utf-8')
+    (output/'defender_correlated_historical_ips.kql').write_text(focused_defender,encoding='utf-8')
+    (output/'historical_hunt_metadata.json').write_text(json.dumps(hunt_metadata,indent=2)+'\n',encoding='utf-8')
     fields=["indicator_id","indicator","indicator_type","framework","freshness","status","approval_status"]
     with (output/"sentinel_review.csv").open("x",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore")
@@ -142,6 +151,7 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
         "rdap_context_records":len(rdap_records),"independently_validated":0,
         "live_requests":0,"promoted":0,"master_modified":False,
         "original_report_ingestion":original_summary,
+        "analyst_hunt_review":review_summary,
         "offline_provider":snapshot_report}
     (output/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     return report
