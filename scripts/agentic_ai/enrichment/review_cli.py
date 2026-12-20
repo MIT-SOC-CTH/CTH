@@ -22,7 +22,7 @@ def run(source, output):
     config["network_enabled"]=True
     config["providers"]["circl_hashlookup"]["enabled"]=True
     policy=authorize(config,"circl_hashlookup")
-    master=Path("data/agentic-ai/agentic_ai_iocs.csv")
+    master=Path("data/agentic-ai/approved_iocs.csv")
     digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     before=digest(master)
     source_before=digest(source)
