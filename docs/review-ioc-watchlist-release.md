@@ -1,0 +1,70 @@
+# IOC Repository: candidate catalog and release workflow
+
+**Current as-of snapshot (2026-12-20):** 2,017 upstream review records,
+including 500 exact-match IOC candidates (283 public IPs). No indicators
+have been independently approved as malicious.
+
+## Files maintained in this repository
+
+| Path | Purpose | Validation |
+| --- | --- | --- |
+| [agentic_ai_iocs.csv](../data/agentic-ai/agentic_ai_iocs.csv) | Main repository IOC candidate catalog: IP, domain, URL, hash; every row `pending_review` | Structurally valid, **unverified**, not an approved blocklist |
+| [pending_review.csv](../data/agentic-ai/pending_review.csv) | Full 2,017-record upstream review snapshot, including fingerprint/context rows | Unverified |
+| [approved_iocs.csv](../data/agentic-ai/approved_iocs.csv) | Separately protected approved-only registry | Currently header-only; zero verified approvals |
+| [candidate_state.json](../data/agentic-ai/candidate_state.json) | Persistent lifecycle state | Review-only |
+
+The name `agentic_ai_iocs.csv` is an **operational candidate catalog**,
+not evidence of maliciousness. Its 17-column structure preserves framework,
+source, reported date and status, and all rows have `status=pending_review`,
+`recommended_action=review_only` and blank validated confidence fields.
+`reported` is a source report/claim date, **not** an observed-last-seen date.
+
+## Platform-neutral export
+
+Every successful manual or scheduled IOC review workflow also generates:
+- `review_iocs.csv` — compact IOC candidate metadata.
+- `review_ips.csv` — public IP subset.
+- `review_iocs.jsonl` — one normalized candidate per JSON record.
+- `feed_manifest.json` — source SHA-256, exported file checksums, counts
+  and approval status.
+
+These neutral files are uploaded as GitHub Actions artifact
+`platform-neutral-review-ioc-feed` for download. The regular
+`operational-review-report` includes the full review snapshot,
+lifecycle state and the generated master catalog.
+
+## Refresh workflow
+
+1. Go to [Agentic AI IOC review](https://github.com/MIT-SOC-CTH/CTH/actions/workflows/update-agentic-iocs.yml).
+2. Select **Run workflow**, branch `main`, and execute.
+3. The workflow fetches the upstream source once, validates and compares it,
+   and generates both the full pending review and the exact-match catalog.
+4. If upstream changes, the publish job opens/updates
+   `automation/agentic-ioc-review` PR containing only the snapshot,
+   candidate state and candidate catalog. **Merge this PR after review** to
+   update `main`.
+5. If nothing changed, the catalog remains identical and no PR is needed.
+
+GitHub scheduled triggers have been unreliable in this repository; use
+the manual workflow until the scheduler is fixed. Manual execution does
+not automatically commit new upstream data into `main` without review.
+
+## Guardrails
+
+The approved IOC registry `approved_iocs.csv` is never written by the
+collection/publishing workflow. Generated review metadata is not a malicious
+verdict, and none of the CSVs authorizes auto-blocking or detection.
+Promotion to the approved registry requires a separate, verified analyst
+decision. The repository is private; evaluate source licensing and
+publication exposure before making it public.
+
+**Local reproduction:**
+```bash
+python -m scripts.agentic_ai.publish_candidate_catalog \
+  --input data/agentic-ai/pending_review.csv \
+  --output /tmp/agentic_ai_iocs.csv
+python -m scripts.agentic_ai.export_ioc_feed \
+  --input data/agentic-ai/pending_review.csv \
+  --output /tmp/review-feed
+python -m unittest discover -s tests -p 'test_*.py'
+```

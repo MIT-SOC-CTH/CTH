@@ -5,3 +5,19 @@ Not all suspicious activities generate an alert by default, but many of those ac
 Most of the queries were inspired by Github @SLimKQL and https://github.com/Azure/Azure-Sentinel/tree/master/Hunting%20Queries
 
 Thank You!
+
+
+Agentic AI IOC Repository
+-----------------------
+
+The IOC catalog is maintained at [data/agentic-ai/agentic_ai_iocs.csv](data/agentic-ai/agentic_ai_iocs.csv).
+It contains **unverified, pending-review IOC candidates**, not a malicious
+blocklist. The full upstream snapshot (including behavioral fingerprints) is in
+[data/agentic-ai/pending_review.csv](data/agentic-ai/pending_review.csv).
+
+A separate approved-only registry is maintained at
+[data/agentic-ai/approved_iocs.csv](data/agentic-ai/approved_iocs.csv).
+No IOCs have yet been independently approved.
+
+See [IOC repository release and refresh instructions](docs/review-ioc-watchlist-release.md)
+for the manual workflow, CSV/JSONL downloads, source tracking and review gates.

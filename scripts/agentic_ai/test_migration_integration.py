@@ -26,7 +26,7 @@ def digest(path):
 
 def main():
     source = Path("agentic-live-report/pending_review.csv")
-    master = Path("data/agentic-ai/agentic_ai_iocs.csv")
+    master = Path("data/agentic-ai/approved_iocs.csv")
     before = digest(master)
     source_before = digest(source)
     fields, rows = read(source)
