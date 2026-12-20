@@ -1,0 +1,20 @@
+{
+  "schema_version": 2,
+  "network_enabled": false,
+  "auto_promote": false,
+  "framework_threshold": 80,
+  "malicious_threshold": 80,
+  "minimum_independent_groups": 2,
+  "cache_ttl_seconds": 86400,
+  "max_candidates": 500,
+  "providers": [],
+  "validity_days": {
+    "ipv4": 7,
+    "ipv6": 7,
+    "domain": 30,
+    "url": 7,
+    "sha256": 365,
+    "md5": 365
+  },
+  "allowlist": []
+}
