@@ -24,6 +24,8 @@ jobs:
           python-version: '3.12'
       - run: python -m unittest discover -s tests -p 'test_*.py'
       - run: python -m scripts.agentic_ai.operational_sync --previous data/agentic-ai/pending_review.csv --output operational-report
+      - name: Prepare importable unverified Sentinel review CSVs
+        run: python -m scripts.agentic_ai.export_review_watchlist --input operational-report/pending_review.csv --output operational-report/watchlists
       - run: git diff --exit-code -- data/agentic-ai/agentic_ai_iocs.csv config/
       - name: Seal publication files
         id: seal
@@ -32,6 +34,12 @@ jobs:
         with:
           name: operational-review-report
           path: operational-report/
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: sentinel-unverified-review-candidates
+          path: operational-report/watchlists/
           retention-days: 7
           if-no-files-found: error
   publish:
