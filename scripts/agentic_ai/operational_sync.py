@@ -78,6 +78,10 @@ def main():
     if len(raw)>10_000_000:
         raise ValueError("snapshot too large")
     prepare(raw,previous,a.output)
+    from datetime import datetime, timezone
+    from scripts.agentic_ai.persistent_state import prepare_state
+    state_report = prepare_state(a.output/"pending_review.csv", a.output/"report.json", Path("data/agentic-ai/candidate_state.json"), a.output/"candidate_state.json", datetime.now(timezone.utc).isoformat())
+    (a.output/"state-report.json").write_text(json.dumps(state_report,indent=2)+"\n")
     # Replay the exact downloaded bytes against the prepared baseline.
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
