@@ -47,3 +47,16 @@ class TestFoundation(unittest.TestCase):
         e = Evidence(self.c.indicator_id,"fixture","unavailable","2026-01-01T00:00:00+00:00")
         self.cache.put(e,60)
         self.assertIsNone(self.cache.get("fixture",self.c.indicator_id))
+
+    def test_evidence_expiry_caps_cache(self):
+        e = Evidence(self.c.indicator_id,"fixture","not_found","2026-01-01T00:00:00+00:00",expires_at="2026-01-01T00:00:01+00:00")
+        self.cache.put(e,60,now=1767225600)
+        self.assertEqual(self.cache.get("fixture",self.c.indicator_id,now=1767225600),e)
+        self.assertIsNone(self.cache.get("fixture",self.c.indicator_id,now=1767225601))
+    def test_malformed_migration(self):
+        from scripts.agentic_ai.sync_iocs import FIELDS
+        row = dict.fromkeys(FIELDS,"")
+        row["status"] = "pending_review"
+        row["indicator"] = None
+        with self.assertRaises(ValueError):
+            migrate(row)
