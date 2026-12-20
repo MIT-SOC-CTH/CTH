@@ -21,7 +21,7 @@ class PublicationGitTests(unittest.TestCase):
             git("config", "user.email", "fixture@example.invalid")
             data = work / "data/agentic-ai"
             data.mkdir(parents=True)
-            names = ("pending_review.csv", "candidate_state.json", "agentic_ai_iocs.csv")
+            names = ("pending_review.csv", "candidate_state.json", "agentic_ai_iocs.csv", "catalog_status.json")
             for name in names:
                 (data / name).write_text("baseline")
             (data / "approved_iocs.csv").write_text("protected")
