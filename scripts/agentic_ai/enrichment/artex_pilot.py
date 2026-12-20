@@ -9,10 +9,12 @@ from scripts.agentic_ai.intelligence_models import Candidate
 from scripts.agentic_ai.sync_iocs import FIELDS, ROOT
 from scripts.agentic_ai.enrichment.contextual_evidence import vendor_claim, rdap_context
 from scripts.agentic_ai.enrichment.crossref import aggregate
+from scripts.agentic_ai.enrichment.original_report_ingest import audit_references
 from scripts.agentic_ai.enrichment.offline_provider_snapshots import run_candidates
 
 def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_claims.json', rdap_path=None,
-        provider_snapshot=None, snapshot_policy=ROOT / 'config/offline_provider_snapshots.json'):
+        provider_snapshot=None, snapshot_policy=ROOT / 'config/offline_provider_snapshots.json',
+        report_registry=ROOT / 'config/primary_report_sources.json'):
     if now.utcoffset() is None:
         raise ValueError("timezone required")
     policy = json.loads((ROOT / 'config/crossref_sources.json').read_text())
@@ -46,6 +48,9 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
     claims=json.loads(claims_path.read_text(encoding='utf-8'))
     if claims.get('schema_version') != 1 or not isinstance(claims.get('claims'),list):
         raise ValueError('invalid curated source references')
+    original_detail, original_records, original_summary = audit_references(
+        claims, json.loads(report_registry.read_text(encoding='utf-8')),
+        [Candidate(x['indicator_type'],x['indicator'],x['framework']) for x in rows], now)
     vendor_records=[]
     byid={}
     for ref in claims['claims']:
@@ -76,9 +81,7 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
     for row in rows:
         c=Candidate(row['indicator_type'],row['indicator'],row['framework'])
         check=aggregate(c,byid.get(c.indicator_id,[]),now)
-        original_groups=sorted({item['independence_group'] for item in vendor_records
-            if item['indicator_id']==c.indicator_id and item['source_role'] in
-            {'original_reporting','original_telemetry','original_telemetry_correlated'}})
+        original_groups=original_detail[c.indicator_id]['original_historical_source_groups']
         row.update(active_evidence_ids=check['evidence_ids'],
             source_reference_count=len(byid.get(c.indicator_id,[])),
             claimed_original_source_groups=original_groups,
@@ -109,6 +112,9 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
     with (output/'vendor_evidence.jsonl').open('x',encoding='utf-8') as f:
         for rec in vendor_records:
             f.write(json.dumps(rec,sort_keys=True)+'\n')
+    with (output/'original_source_audit.jsonl').open('x',encoding='utf-8') as f:
+        for rec in original_records:
+            f.write(json.dumps(rec,sort_keys=True)+'\n')
     with (output/'rdap_context.jsonl').open('x',encoding='utf-8') as f:
         for rec in rdap_records:
             f.write(json.dumps(rec,sort_keys=True)+'\n')
@@ -135,6 +141,7 @@ def run(source, output, now, claims_path=ROOT / 'data/agentic-ai/artex_report_cl
             len(r['claimed_original_source_groups'])>=2 for r in rows),
         "rdap_context_records":len(rdap_records),"independently_validated":0,
         "live_requests":0,"promoted":0,"master_modified":False,
+        "original_report_ingestion":original_summary,
         "offline_provider":snapshot_report}
     (output/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     return report
