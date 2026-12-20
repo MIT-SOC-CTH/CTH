@@ -21,10 +21,10 @@ class PublicationGitTests(unittest.TestCase):
             git("config", "user.email", "fixture@example.invalid")
             data = work / "data/agentic-ai"
             data.mkdir(parents=True)
-            names = ("pending_review.csv", "candidate_state.json")
+            names = ("pending_review.csv", "candidate_state.json", "agentic_ai_iocs.csv")
             for name in names:
                 (data / name).write_text("baseline")
-            (data / "agentic_ai_iocs.csv").write_text("protected")
+            (data / "approved_iocs.csv").write_text("protected")
             git("add", ".")
             git("commit", "-m", "baseline")
             git("remote", "add", "origin", str(remote))
@@ -51,7 +51,7 @@ class PublicationGitTests(unittest.TestCase):
             self.assertEqual(second.stdout.strip(), "existing")
             self.assertEqual(git("ls-remote", "origin", ref), head)
             git("reset", "--hard", base)
-            self.assertEqual((data / "agentic_ai_iocs.csv").read_text(), "protected")
+            self.assertEqual((data / "approved_iocs.csv").read_text(), "protected")
             git("config", "user.email", "human@example.invalid")
             git("commit", "--allow-empty", "-m", "human change")
             git("push", "--force", "origin", "HEAD:" + ref)
