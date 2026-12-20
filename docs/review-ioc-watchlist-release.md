@@ -1,75 +1,70 @@
-# Fast-path IOC candidate feed — REVIEW ONLY
+# IOC Repository: candidate catalog and release workflow
 
-This is the minimal release path for importing **unverified** upstream
-IOC candidates into a dedicated Microsoft Sentinel watchlist. It does
-not alter the approved IOC master, permit automatic blocking, or label
-any candidate as malicious.
+**Current as-of snapshot (2026-12-20):** 2,017 upstream review records,
+including 500 exact-match IOC candidates (283 public IPs). No indicators
+have been independently approved as malicious.
 
-## Two importable CSVs
+## Files maintained in this repository
 
-The existing **Agentic AI IOC review** workflow (manual
-\`workflow_dispatch\` on \`main\`) now adds a second artifact named
-\`sentinel-unverified-review-candidates\`, containing:
+| Path | Purpose | Validation |
+| --- | --- | --- |
+| [agentic_ai_iocs.csv](../data/agentic-ai/agentic_ai_iocs.csv) | Main repository IOC candidate catalog: IP, domain, URL, hash; every row `pending_review` | Structurally valid, **unverified**, not an approved blocklist |
+| [pending_review.csv](../data/agentic-ai/pending_review.csv) | Full 2,017-record upstream review snapshot, including fingerprint/context rows | Unverified |
+| [approved_iocs.csv](../data/agentic-ai/approved_iocs.csv) | Separately protected approved-only registry | Currently header-only; zero verified approvals |
+| [candidate_state.json](../data/agentic-ai/candidate_state.json) | Persistent lifecycle state | Review-only |
 
-| File | Purpose |
-|---|---|
-| \`sentinel_review_iocs.csv\` | Unique, structurally valid IP, domain, URL and hash candidates |
-| \`sentinel_review_ips.csv\` | Subset of globally routable IPv4/IPv6 candidates |
-| \`feed_report.json\` | Source SHA-256, type counts, CSV hashes, no-approval status |
+The name `agentic_ai_iocs.csv` is an **operational candidate catalog**,
+not evidence of maliciousness. Its 17-column structure preserves framework,
+source, reported date and status, and all rows have `status=pending_review`,
+`recommended_action=review_only` and blank validated confidence fields.
+`reported` is a source report/claim date, **not** an observed-last-seen date.
 
-The existing full \`pending_review.csv\` still preserves every context
-or fingerprint record, including opaque strings, user agents,
-filenames, ports and network ranges. These are intentionally excluded
-from the exact-match IOC export.
+## Platform-neutral export
 
-CSV columns: \`Indicator\`, \`IndicatorType\`, \`Framework\`,
-\`ReportedDate\`, \`VerificationStatus\`, \`Maliciousness\`,
-\`RecommendedAction\`. The publication/claim date is **not** a
-last-seen time and does not establish current reputation.
+Every successful manual or scheduled IOC review workflow also generates:
+- `review_iocs.csv` — compact IOC candidate metadata.
+- `review_ips.csv` — public IP subset.
+- `review_iocs.jsonl` — one normalized candidate per JSON record.
+- `feed_manifest.json` — source SHA-256, exported file checksums, counts
+  and approval status.
 
-## Immediate manual workflow
+These neutral files are uploaded as GitHub Actions artifact
+`platform-neutral-review-ioc-feed` for download. The regular
+`operational-review-report` includes the full review snapshot,
+lifecycle state and the generated master catalog.
 
-1. Open
-   https://github.com/MIT-SOC-CTH/CTH/actions/workflows/update-agentic-iocs.yml
-2. Select **Run workflow**, choose \`main\` and start the run.
-3. When it completes successfully, open the run's **Artifacts**.
-4. Download \`sentinel-unverified-review-candidates\` and extract the CSVs.
-5. Verify \`feed_report.json\` counts and SHA-256 checksums against the
-   files before using them. If the upstream feed has changed, counts
-   need not match the 2026-12-20 pinned snapshot.
+## Refresh workflow
 
-**GitHub scheduling has not yet reliably triggered; run manually
-until diagnosed.** This workflow's updated export step is proposed
-in PR and becomes available on \`main\` only after review and merge.
+1. Go to [Agentic AI IOC review](https://github.com/MIT-SOC-CTH/CTH/actions/workflows/update-agentic-iocs.yml).
+2. Select **Run workflow**, branch `main`, and execute.
+3. The workflow fetches the upstream source once, validates and compares it,
+   and generates both the full pending review and the exact-match catalog.
+4. If upstream changes, the publish job opens/updates
+   `automation/agentic-ioc-review` PR containing only the snapshot,
+   candidate state and candidate catalog. **Merge this PR after review** to
+   update `main`.
+5. If nothing changed, the catalog remains identical and no PR is needed.
 
-## Sentinel import (analyst-reference scope)
+GitHub scheduled triggers have been unreliable in this repository; use
+the manual workflow until the scheduler is fixed. Manual execution does
+not automatically commit new upstream data into `main` without review.
 
-1. Open **Microsoft Defender portal > Microsoft Sentinel >
-   Configuration > Watchlist**, select **New**.
-2. Alias: \`AgenticIOCReview\` (or \`AgenticIPReview\` for IP-only).
-3. Source: **Local file**; format **CSV with header**; header offset
-   zero. Upload one of the generated files.
-4. Select column **Indicator** as the **Search Key**.
-5. Create the watchlist. Verify its imported row count and spot-check
-   several values; do not turn on analytics/custom detections based
-   only on this list.
+## Guardrails
 
-Official reference:
-https://learn.microsoft.com/en-us/azure/sentinel/watchlists-create
+The approved IOC registry `approved_iocs.csv` is never written by the
+collection/publishing workflow. Generated review metadata is not a malicious
+verdict, and none of the CSVs authorizes auto-blocking or detection.
+Promotion to the approved registry requires a separate, verified analyst
+decision. The repository is private; evaluate source licensing and
+publication exposure before making it public.
 
-**Operational limit:** CSV import places the data into Sentinel as
-*reference data* only. It does not automatically synchronize future
-changes from GitHub; updates must be re-imported or automated through
-a separately reviewed Azure integration. Watchlist entries can persist
-even when upstream candidates are removed or become stale, so
-replacement/reconciliation is essential.
-
-## Gate before operational alerting
-
-Require independent current observations, maliciousness verification,
-last-seen timestamps, a documented false-positive/expiration policy,
-and explicit human approval. In particular, generic IP ranges, public
-cloud, hashlookup known-file entries and source-code fingerprints are
-**not** malicious merely because they occur in this upstream list.
-No Azure credentials, rules, automation or network enrichment are
-needed for this export.
+**Local reproduction:**
+```bash
+python -m scripts.agentic_ai.publish_candidate_catalog \
+  --input data/agentic-ai/pending_review.csv \
+  --output /tmp/agentic_ai_iocs.csv
+python -m scripts.agentic_ai.export_ioc_feed \
+  --input data/agentic-ai/pending_review.csv \
+  --output /tmp/review-feed
+python -m unittest discover -s tests -p 'test_*.py'
+```
