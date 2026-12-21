@@ -2,7 +2,7 @@ name: Agentic AI IOC review
 on:
   pull_request:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
