@@ -30,7 +30,7 @@ def _fingerprints(root):
     }
 
 
-def _require_pending_candidate(source, digest):
+def _require_pending_candidate(source, indicator, kind="sha256"):
     with source.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
         header = reader.fieldnames or []
@@ -40,11 +40,11 @@ def _require_pending_candidate(source, digest):
         for row in reader:
             if None in row or any(value is None for value in row.values()):
                 raise ValueError("malformed candidate snapshot")
-            if (row["indicator_type"] == "sha256" and row["status"] == "pending_review"
-                    and row["indicator"].lower() == digest):
+            if (row["indicator_type"] == kind and row["status"] == "pending_review"
+                    and row["indicator"].lower() == indicator):
                 found = True
     if not found:
-        raise ValueError("SHA-256 is not an exact pending-review candidate")
+        raise ValueError("indicator is not an exact pending-review candidate")
 
 
 def run(root, output, digest, confirmed_public, transport=lookup_hash):
