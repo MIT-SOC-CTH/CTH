@@ -45,9 +45,11 @@ lifecycle state and the generated master catalog.
    update `main`.
 5. If nothing changed, the catalog remains identical and no PR is needed.
 
-GitHub scheduled triggers have been unreliable in this repository; use
-the manual workflow until the scheduler is fixed. Manual execution does
-not automatically commit new upstream data into `main` without review.
+Scheduled refresh runs every six hours at **00:17, 06:17, 12:17 and 18:17 UTC**
+(**05:47, 11:47, 17:47 and 23:47 Sri Lanka time**). GitHub has delivered
+scheduled events, but GitHub Actions cron runs can still be delayed or missed.
+Use **Run workflow** as a fallback when needed. Neither scheduled nor manual
+execution automatically commits new upstream data to `main` without review.
 
 ## Guardrails
 
@@ -95,5 +97,7 @@ counts no longer block legitimate additions or removals.
 
 **Reminder:** A successful refresh only confirms format and provenance
 tracking, not maliciousness. Human review is required before any indication
-may enter the separate approved registry. GitHub's scheduled trigger is
-still under investigation; manually run the workflow if needed.
+may enter the separate approved registry. The temporary five-minute
+scheduler diagnostic workflow has been removed now that scheduled
+executions have been observed; monitor normal IOC refresh run history
+for continued delivery.
