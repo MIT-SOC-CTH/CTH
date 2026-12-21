@@ -1,6 +1,16 @@
 name: CIRCL controlled live smoke
 on:
   workflow_dispatch:
+    inputs:
+      candidate_sha256:
+        description: 'One already-public, authorized SHA-256 from pending_review.csv'
+        type: string
+        required: true
+      confirm_public_submission:
+        description: 'I verified the hash is public and authorized to send to CIRCL'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -26,3 +36,29 @@ jobs:
           path: circl-smoke-report/report.json
           retention-days: 7
           if-no-files-found: error
+  candidate:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/agentic-ti-crossref' && inputs.confirm_public_submission }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Run one review-only candidate lookup
+        env:
+          CTH_CANDIDATE_SHA256: ${{ inputs.candidate_sha256 }}
+          CTH_PUBLIC_HASH_CONFIRMED: ${{ inputs.confirm_public_submission }}
+        run: python -m scripts.agentic_ai.enrichment.live_candidate
+      - name: Verify protected repository files
+        if: always()
+        run: git diff --exit-code HEAD -- data/agentic-ai config/
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: circl-live-candidate-report
+          path: circl-candidate-report/report.json
+          retention-days: 7
+          if-no-files-found: ignore
