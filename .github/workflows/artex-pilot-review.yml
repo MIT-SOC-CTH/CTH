@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/artex-pilot-review.yml'
+      - '.github/workflows/circl-live-smoke.yml'
       - 'scripts/agentic_ai/**'
       - 'data/agentic-ai/artex_report_claims.json'
       - 'data/agentic-ai/pending_review.csv'

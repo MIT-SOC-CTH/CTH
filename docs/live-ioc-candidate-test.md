@@ -9,7 +9,7 @@ GitHub keeps the workflow input as run data. The request sends only that hash
 to [CIRCL Hashlookup](https://www.circl.lu/services/hashlookup/), an external service.
 
 Use **Actions → CIRCL controlled live smoke → Run workflow** and select
-`feature/agentic-ti-crossref`. Fill in the SHA-256 and confirm public submission.
+`feature/agentic-ti-crossref`. Choose `circl`, fill in the SHA-256, and confirm public submission.
 The candidate job runs only on that branch, on manual dispatch, and with the
 confirmation checked. The older fixed-vector smoke job remains disabled.
 
@@ -19,6 +19,7 @@ GitHub CLI session after verifying the public source and authorization:
 ```sh
 gh workflow run circl-live-smoke.yml --repo MIT-SOC-CTH/CTH \
   --ref feature/agentic-ti-crossref \
+  -f provider=circl \
   -f candidate_sha256='<authorized public SHA-256>' \
   -f confirm_public_submission=true
 ```
