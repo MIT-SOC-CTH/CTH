@@ -35,8 +35,8 @@ jobs:
             --input data/agentic-ai/pending_review.csv \
             --output artex-pilot-results \
             --as-of 2026-12-20T00:00:00+00:00
-      - name: Verify approved master remains unchanged
-        run: git diff --exit-code -- data/agentic-ai/agentic_ai_iocs.csv config/
+      - name: Verify catalog and approved registry remain unchanged
+        run: git diff --exit-code -- data/agentic-ai/agentic_ai_iocs.csv data/agentic-ai/approved_iocs.csv config/
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: artex-historical-review-only

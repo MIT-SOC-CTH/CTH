@@ -81,6 +81,7 @@ def ingest(candidates, snapshot_path, policy, as_of):
         raise ValueError("snapshot record limit exceeded")
     accepted = defaultdict(list)
     identifiers = set()
+    scored_reference_origins = {}
     for n, line in enumerate(lines, 1):
         try:
             claim = json.loads(line, object_pairs_hook=_pairs)
@@ -107,9 +108,11 @@ def ingest(candidates, snapshot_path, policy, as_of):
                 raise ValueError("context source cannot assert maliciousness")
             if not isinstance(claim.get("record_id"), str) or not 1 <= len(claim["record_id"]) <= 256:
                 raise ValueError("invalid provider record ID")
-            if not isinstance(claim.get("origin_group"), str) or not 1 <= len(claim["origin_group"]) <= 128:
-                raise ValueError("source origin missing")
-            if result in AXIS and claim["origin_group"] == name:
+            origin = claim.get("origin_group")
+            if (not isinstance(origin, str) or not 1 <= len(origin) <= 128
+                    or origin != origin.strip()):
+                raise ValueError("invalid source origin")
+            if result in AXIS and origin == name:
                 raise ValueError("provider label alone is not original-source provenance")
             url = urlsplit(claim["source_url"])
             if (url.scheme != "https" or not url.hostname or url.username or url.password
@@ -133,16 +136,25 @@ def ingest(candidates, snapshot_path, policy, as_of):
             if ident in identifiers:
                 raise ValueError("duplicate provider record")
             identifiers.add(ident)
+            if result in AXIS:
+                # A report URL is not proof of independence. Conservatively
+                # treat the same host/path as one reference, even when tracking
+                # queries, section fragments or provider labels differ.
+                reference = (candidate.indicator_id, url.hostname.lower(),
+                             url.path.rstrip("/") or "/")
+                previous_origin = scored_reference_origins.setdefault(reference, origin)
+                if previous_origin != origin:
+                    raise ValueError("conflicting origin groups for the same source reference")
             evidence = Evidence(
                 candidate.indicator_id, name, result,
                 retrieved.isoformat(), source_url=claim["source_url"],
-                independence_group=claim["origin_group"],
+                independence_group=origin,
                 observed_at=observed.isoformat(), expires_at=expiry.isoformat(),
                 queried_indicator=candidate.indicator, matched_indicator=candidate.indicator,
                 match_scope="exact", provider_record_id=claim["record_id"],
                 data_license=p["data_license"], attribution=p["attribution"],
                 redistribution_allowed=False,
-                origin_reference=claim["origin_group"])
+                origin_reference=origin)
             accepted[candidate.indicator_id].append(evidence)
         except (KeyError, TypeError, ValueError, OverflowError) as exc:
             raise ValueError("invalid offline snapshot at line " + str(n) + ": " + str(exc)) from exc

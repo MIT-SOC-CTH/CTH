@@ -21,12 +21,12 @@ def source():
         source_hosts=["intel.example.org"])
 
 
-def claim(provider, result, record_id, origin):
+def claim(provider, result, record_id, origin, *, path="/report"):
     return dict(schema_version=1, provider=provider,
         indicator_type=C.indicator_type, indicator=C.indicator,
         framework=C.framework, result=result,
         record_id=record_id, origin_group=origin,
-        source_url="https://intel.example.org/report",
+        source_url="https://intel.example.org" + path,
         observed_at="2026-12-19T00:00:00+00:00",
         retrieved_at="2026-12-19T12:00:00+00:00",
         expires_at="2026-12-21T00:00:00+00:00")
@@ -53,8 +53,8 @@ class OfflineSnapshotTests(unittest.TestCase):
         self.records = [
             claim("alpha", "malicious", "m1", "original-team-a"),
             claim("alpha", "association", "f1", "original-team-a"),
-            claim("beta", "malicious", "m2", "original-team-b"),
-            claim("beta", "association", "f2", "original-team-b"),
+            claim("beta", "malicious", "m2", "original-team-b", path="/second-report"),
+            claim("beta", "association", "f2", "original-team-b", path="/second-report"),
         ]
         rows, report = self.run_case()
         self.assertEqual(rows[0]["provisional_maliciousness_points"], 100)
@@ -74,6 +74,16 @@ class OfflineSnapshotTests(unittest.TestCase):
         rows, _ = self.run_case()
         self.assertEqual(rows[0]["provisional_maliciousness_points"], 60)
         self.assertEqual(rows[0]["claimed_maliciousness_origin_groups"], 1)
+
+    def test_same_reference_cannot_claim_two_scoring_origins(self):
+        for second_result in ("malicious", "association"):
+            with self.subTest(second_result=second_result):
+                self.records = [
+                    claim("alpha", "malicious", "m1", "origin-a", path="/report?a=1"),
+                    claim("beta", second_result, "m2", "origin-b", path="/report/#evidence"),
+                ]
+                with self.assertRaisesRegex(ValueError, "conflicting origin groups"):
+                    self.run_case()
 
     def test_known_file_is_not_malicious(self):
         self.records = [claim("alpha", "known_file", "k", "origin-one")]

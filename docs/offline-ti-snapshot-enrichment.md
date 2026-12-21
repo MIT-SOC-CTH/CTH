@@ -42,7 +42,12 @@ days. An explicit expiry is required; it cannot extend the local ceiling.
   No evidence never means benign.
 - Repeated providers or reports claiming the **same original source** do
   not multiply the points. One claimed group: 60; two or more distinct
-  claimed groups: 100 on each axis **independently**.
+  claimed groups: 100 on each axis **independently**. A scored reference's
+  hostname and path must map to the same claimed origin for a candidate,
+  even across providers or the two scoring axes. Query strings, fragments
+  and trailing slashes do not make the same report independent. Conflicting
+  origin labels reject the snapshot for analyst correction; matching labels
+  still do not verify source independence.
 
 These numbers are intentionally **not statistically calibrated confidence
 scores**. The provider-supplied origin group is unverified. All assessments
