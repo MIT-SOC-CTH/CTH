@@ -1,1 +1,6 @@
-indicator,indicator_type,framework,classification,match_type,framework_confidence,malicious_confidence,source_confidence,source_url,source,actor,reported,review_by,description,status,recommended_action,source_snapshot_sha256,validation_error
+indicator,indicator_type,framework,source,published_date
+103.1.179.178,ipv4,,Tech Cert,22.12.2026
+223.104.209.172,ipv4,,Tech Cert,22.12.2026
+87.237.225.15,ipv4,,Tech Cert,22.12.2026
+102.222.105.17,ipv4,,Tech Cert,22.12.2026
+168.253.106.119,ipv4,,Tech Cert,22.12.2026
