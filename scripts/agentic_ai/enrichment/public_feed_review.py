@@ -6,7 +6,8 @@ import hashlib
 import io
 import ipaddress
 import json
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.request import Request, ProxyHandler, build_opener
 from urllib.error import HTTPError
@@ -17,11 +18,13 @@ FEEDS = {
         "url": "https://feeds.dshield.org/feeds/top10.txt",
         "attribution": "SANS Technology Institute, Internet Storm Center, https://isc.sans.edu",
         "coverage": "top source IPs; limited sample of observed activity",
+        "max_age_hours": 24, "claim": "reported_attack_source",
     },
     "blocklist_de": {
         "url": "https://lists.blocklist.de/lists/all.txt",
         "attribution": "blocklist.de, https://www.blocklist.de/en/export.html",
         "coverage": "provider-reported attack activity within the last 48 hours and listed spam networks",
+        "max_age_hours": 2, "claim": "reported_attack_or_spam_source",
     },
 }
 MAX_BYTES = 4 * 1024 * 1024
@@ -102,19 +105,38 @@ def parse_ips(raw):
     return values
 
 
-def run(root, output, transport=download):
+def feed_freshness(last_modified, now, max_age_hours):
+    if not last_modified:
+        return "unknown"
+    try:
+        modified = parsedate_to_datetime(last_modified)
+        if modified.utcoffset() is None:
+            return "unknown"
+        age = now - modified.astimezone(timezone.utc)
+        if age < -timedelta(minutes=5):
+            return "unknown"
+        return "current" if age <= timedelta(hours=max_age_hours) else "stale"
+    except (ValueError, TypeError, OverflowError):
+        return "unknown"
+
+
+def run(root, output, transport=download, clock=lambda: datetime.now(timezone.utc)):
     candidates, count, blob = catalog(root)
     output.mkdir(parents=True, exist_ok=False)
     sources = {}
     matched = {}
+    retrieved = clock()
+    if retrieved.utcoffset() is None:
+        raise ValueError("timezone-aware clock required")
     for name, spec in FEEDS.items():
-        fetched = datetime.now(timezone.utc).isoformat()
-        source = dict(spec, retrieved_at=fetched, status="unavailable")
+        fetched = retrieved.isoformat()
+        source = dict(spec, retrieved_at=fetched, status="unavailable", freshness="unknown")
         try:
             raw, modified = transport(name)  # fixed URL only, no candidate data
             values = parse_ips(raw)
             hits = candidates & values
-            source.update(status="success", feed_ip_count=len(values), match_count=len(hits),
+            freshness = feed_freshness(modified, clock(), spec["max_age_hours"])
+            source.update(status="success", freshness=freshness, feed_ip_count=len(values), match_count=len(hits),
                           response_sha256=hashlib.sha256(raw).hexdigest(),
                           last_modified=modified)
             for address in hits:
@@ -122,16 +144,29 @@ def run(root, output, transport=download):
         except (OSError, ValueError, EOFError):
             source["status"] = "unavailable_or_invalid"
         sources[name] = source
+    results = []
+    for address, names in sorted(matched.items()):
+        current = [name for name in names if sources[name]["freshness"] == "current"]
+        results.append({
+            "indicator": address,
+            "provider_listings": names,
+            "current_provider_listings": current,
+            "match_scope": "exact_ip",
+            "disposition": "ti_matched" if current else "historical_or_undated_listing",
+            "analyst_review_required_for_cross_reference": False if current else None,
+            "provider_claims": [sources[name]["claim"] for name in current],
+            "maliciousness": "provider_reported_activity" if current else "not_assessed",
+            "verified_independent_groups": 0,
+            "approved_for_blocking": False,
+        })
     report = {
         "catalog_git_blob_sha1": blob, "catalog_rows": count,
         "distinct_public_ips_reviewed": len(candidates),
-        "sources": sources, "matches": [
-            {"indicator": address, "provider_listings": names,
-             "match_scope": "exact_ip", "disposition": "pending_review",
-             "verified_independent_groups": 0}
-            for address, names in sorted(matched.items())
-        ],
+        "sources": sources, "matches": results,
         "matched_distinct_ips": len(matched),
+        "current_ti_matched_ips": sum(bool(row["current_provider_listings"]) for row in results),
+        "historical_or_undated_matched_ips": sum(not row["current_provider_listings"] for row in results),
+        "all_feeds_current": all(s["freshness"] == "current" for s in sources.values()),
         "no_match_means_safe": False, "maliciousness": "not_assessed",
         "framework_attribution": "not_assessed", "promoted": 0,
         "passed": all(s["status"] == "success" for s in sources.values()),
