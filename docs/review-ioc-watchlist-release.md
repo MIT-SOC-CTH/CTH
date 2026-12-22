@@ -41,7 +41,7 @@ lifecycle state and the generated master catalog.
    and generates both the full pending review and the exact-match catalog.
 4. If upstream changes, the publish job opens/updates
    `automation/agentic-ioc-review` PR containing only the snapshot,
-   candidate state and candidate catalog. **Merge this PR after review** to
+   candidate state, candidate catalog and status manifest. **Merge this PR after review** to
    update `main`.
 5. If nothing changed, the catalog remains identical and no PR is needed.
 
@@ -93,7 +93,10 @@ When upstream data changes, the workflow creates and seals a replacement
 status alongside the updated snapshot, catalog and candidate state. The bot
 PR must update all four files together. A changed source with a stale or
 tampered catalog will fail verification; hard-coded historical candidate
-counts no longer block legitimate additions or removals.
+counts no longer block legitimate additions or removals. The source-quality
+safety guard rejects an empty valid snapshot or a greater than 20% decline
+in structurally valid records; it is a provisional completeness check, not
+an independent maliciousness verdict.
 
 **Reminder:** A successful refresh only confirms format and provenance
 tracking, not maliciousness. Human review is required before any indication
@@ -129,4 +132,23 @@ failures rather than silently carrying forward old positives. The GitHub
 job's successful publication means a report was written, not necessarily
 that both sources were available/current; inspect its `passed` and
 `all_feeds_current` fields and completion time. This is IP-only, not
-attribution or approval for blocking. Age of the report itself also matters.
+attribution or approval for blocking. File freshness ceilings are explicit in source `file_fresh_until` and match `provider_file_fresh_until`; consumers must recheck these timestamps rather than treating an old report as current.
+
+## Development and repository hygiene
+
+There is one active production/CI workflow, **Agentic AI IOC review**.
+Its prepare job runs unit tests and fetches the upstream snapshot once.
+On PRs only, an additional offline integration job tests model migration,
+cache behavior and a bounded mock hash-enrichment sample against the
+committed snapshot. It does not fetch upstream or contact providers again.
+The disabled historical publication-permission diagnostic and standalone
+duplicate CI workflows were retired; production authorization is handled
+by the existing scoped publish jobs and regression tests. The disabled
+CIRCL dispatch stub remains to support the separate draft development pilot.
+
+Generated reports, local Python caches, and local environment files belong
+outside Git; the new .gitignore excludes these paths. The published CSVs,
+catalog status, candidate lifecycle state, separate approved registry,
+source configuration, and [third-party notice](agentic-ai-third-party-notices.md)
+remain tracked. Do not open untrusted CSV directly in spreadsheet software
+without formula-safe import; never visit indicator URLs.

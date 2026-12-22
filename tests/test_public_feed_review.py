@@ -74,6 +74,8 @@ class PublicFeedsTests(unittest.TestCase):
         result = run(self.root, self.out, transport, clock=lambda: NOW)
         match = result["matches"][0]
         self.assertEqual(match["current_provider_listings"], ["blocklist_de"])
+        self.assertEqual(match["provider_file_fresh_until"], {"blocklist_de": "2026-12-22T07:12:02+00:00"})
+        self.assertTrue(result["sources"]["sans_dshield"]["file_fresh_until"].startswith("2026-12-14"))
         self.assertFalse(match["analyst_review_required_for_cross_reference"])
         self.assertEqual(match["maliciousness"], "provider_reported_activity")
         self.assertEqual(match["verified_independent_groups"], 0)

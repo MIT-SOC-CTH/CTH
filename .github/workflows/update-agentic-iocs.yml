@@ -58,6 +58,35 @@ jobs:
           path: operational-report/feeds/
           retention-days: 7
           if-no-files-found: error
+  offline_integration:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify offline intelligence migration against committed snapshot
+        run: python -m scripts.agentic_ai.test_migration_integration
+      - name: Exercise bounded mock hash enrichment
+        run: |
+          python -m scripts.agentic_ai.intelligence_engine --input data/agentic-ai/pending_review.csv --output migration
+          python -m scripts.agentic_ai.enrichment.review_cli --mock --input migration/candidates_v2.csv --output mock-enrichment
+      - name: Verify protected repository files
+        run: git diff --exit-code HEAD -- data/agentic-ai config/
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: offline-intelligence-integration-report
+          path: |
+            intelligence-integration-report/report.json
+            mock-enrichment/report.json
+          retention-days: 7
+          if-no-files-found: error
   publish:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: prepare

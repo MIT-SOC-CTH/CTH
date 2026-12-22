@@ -1,0 +1,23 @@
+# Python/IDE and local secret files
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.env
+.env.*
+!.env.example
+
+# Generated reports and disposable local test outputs
+/operational-report/
+/public-feed-review-report/
+/crossref-publication/
+/previous-crossref.json
+/agentic-live-report/
+/intelligence-integration-report/
+/migration/
+/mock-enrichment/
+/circl-smoke-report/
+/circl-candidate-report/
+/abusech-review-report/
+/artex-pilot-results/
+/catalog-main/
