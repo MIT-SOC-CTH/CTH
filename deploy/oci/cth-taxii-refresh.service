@@ -1,0 +1,26 @@
+[Unit]
+Description=Refresh CTH TAXII from matching verified GitHub snapshots
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=cth
+Group=cth
+EnvironmentFile=/etc/cth/scope.env
+WorkingDirectory=/opt/cth-app
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/bash /opt/cth-app/deploy/oci/fetch-and-refresh.sh
+UMask=0077
+TimeoutStartSec=120
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+ReadWritePaths=/var/lib/cth

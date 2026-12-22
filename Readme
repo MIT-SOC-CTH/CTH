@@ -33,3 +33,5 @@ exact provider matches are recorded automatically; the report is not a blocklist
 For private lab distribution, see the [STIX 2.1 exporter](docs/stix-export.md)
 and [read-only TAXII 2.1 lab prototype](docs/taxii-lab.md).
 Neither exports an authorized blocklist or deploys a production server.
+
+For deploying the personal lab on a VM, see the [Oracle Always Free deployment runbook](docs/oci-taxii-deployment.md). The templates do not provision cloud resources or publish data automatically.
