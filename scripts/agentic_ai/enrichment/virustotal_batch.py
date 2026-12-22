@@ -43,6 +43,8 @@ def approved_iocs(policy):
 
 def run(root, policy, previous, output, key, transport=lookup,
         clock=lambda: datetime.now(timezone.utc), sleep=time.sleep):
+    if policy.get("enabled") is not True:
+        raise PermissionError("scheduled VirusTotal is disabled in configuration")
     now = clock().astimezone(timezone.utc)
     approved = approved_iocs(policy)
     _, count, blob = catalog(root)  # validates integrity of complete prepared snapshot

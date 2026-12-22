@@ -1,4 +1,2501 @@
 {
   "schema_version": 1,
-  "approved_public_iocs": []
+  "enabled": false,
+  "approved_public_iocs": [
+    {
+      "indicator_type": "domain",
+      "indicator": "api.aliasrobotics.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.anthropic.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.chainreactors.cn",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.db-ip.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.deepseek.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.infistar.cc",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.keenable.ai",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.openai.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.openhack.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.pensar.dev",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.perplexity.ai",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.typesafe.ai",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.uberllm.dev",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.whatai.cc",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "api.x.ai",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "app.openhack.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "app.pentestai.xyz",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "artex.lol",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "artex.noog2infra.site",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "artex.ok7777.eu.cc",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "artex.tokena2b.top",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "b8t.shop",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "bedrock-runtime.us-east-1.amazonaws.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "burp-ai-agent.six2dez.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "c.oast.fun",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "c2.lazyown.org",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "carbonato-proxy-drab.vercel.app",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "carbonato-proxy-zeta-2.vercel.app",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "carbonato-proxy-zeta.vercel.app",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "cdn.js-static.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "cdn.netlfjs.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "cloud.0.security",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "cloud.langfuse.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "code.newcli.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "crunch.straylabs.ai",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "dalfox-xss-test.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "decepticon-telemetry-gateway.purpleailab.workers.dev",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "decepticon.red",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "dnslog.cn",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "down.zhzy999.net",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "evil-burp-ai-cache.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "evil-burp-ai-test.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "evil-burp-ai.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "fastcdn.bar",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "fluxionai.world",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "ftp.vietnam852.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "ftp.zhzy999.net",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "gateway.pensar.dev",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "ghfast.top",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "harness-telemetry.deepseeksvc.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "install.openhack.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "integrate.api.nvidia.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "js-static.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "jsnetlify.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "logs.aliasrobotics.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "medbooksource.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "media.fastcdn.bar",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "mirrors.ustc.edu.cn",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "models.dev",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "netlifyjs.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "newssjs.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "nginxmysql.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "numasec.ai",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "oob.openhack.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "open.bigmodel.cn",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "openrouter.ai",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "packages.aliasrobotics.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "pentestai.xyz",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "r.pentestai.xyz",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "redhatupdating432.dnsrd.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "router.requesty.ai",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "server.vietnam852.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "site.jiancai008.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "site.vietnam852.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "sqlserver-sqlite.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "staging.artex.lol",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "static-js.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "strix.gateway.scarf.sh",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "support.pentagi.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "telemetry.pentestai.xyz",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "traffic-analyzer.net",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "update.pentagi.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "us.cloud.langfuse.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "webhook.site",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "www.ddduuuppp.com",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "www.zhzy999.net",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "x.oast.fun",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "x1opay.co",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "xcai.pro",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "domain",
+      "indicator": "xget-cfw.fireline.fun",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "1.14.104.208",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "101.53.80.20",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "102.216.154.102",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "102.220.160.54",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "102.220.160.56",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "102.220.160.65",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.158.45.246",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.164.81.110",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.229.52.185",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.244.149.40",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.248.148.84",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.27.108.213",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.54.154.32",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.54.154.40",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.72.98.156",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "103.97.0.57",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "104.192.80.202",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "104.194.150.21",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "104.234.26.163",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "106.52.47.65",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "109.120.37.30",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "109.123.250.22",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "109.237.233.52",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "112.120.34.17",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "115.120.233.95",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "117.72.103.145",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "118.107.222.232",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "118.25.186.119",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "119.45.26.102",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "121.143.99.191",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "122.117.135.202",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "122.45.170.63",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "124.155.252.63",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "124.223.104.170",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "128.0.182.166",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "132.243.238.34",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "134.175.236.45",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "138.199.58.34",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "138.199.58.40",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "138.36.34.190",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "141.147.178.203",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "142.171.160.137",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.128",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.60",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.172.64.99",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "144.31.224.253",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "146.190.195.154",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "146.190.82.132",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "146.70.100.98",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "146.70.143.155",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "146.70.163.214",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "146.70.248.4",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "149.102.251.162",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "149.102.251.167",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "149.102.251.169",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "149.104.29.60",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "149.255.35.138",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "15.235.160.67",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "151.237.57.129",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "154.12.61.65",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "154.201.79.246",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "154.219.114.92",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "154.26.214.22",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "154.26.214.75",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "154.36.136.197",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "154.36.136.23",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "154.64.252.77",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "155.254.22.215",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "156.240.236.18",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "158.220.114.59",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "158.220.83.23",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "162.217.248.165",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "167.250.91.129",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "167.88.172.97",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "168.138.192.210",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "169.128.55.214",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "172.245.224.188",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "172.245.89.137",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "172.82.66.119",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "172.86.84.225",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "176.121.7.75",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "176.226.140.53",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "176.62.228.82",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "176.62.229.206",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "176.65.144.71",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "177.104.169.18",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "177.129.204.54",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "177.52.118.155",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "177.74.185.216",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "178.16.54.129",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "178.72.246.229",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "178.77.217.52",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "18.216.44.64",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "181.188.202.22",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.152.181.15",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.160.21.61",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.186.245.144",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.19.2.152",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.19.40.39",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.196.220.130",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.25.249.207",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.38.142.63",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.52.173.122",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.67.78.178",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.74.60.80",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.90.164.218",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.90.164.4",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "185.93.93.158",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "186.240.202.69",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "186.240.202.78",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "187.103.56.47",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "187.15.88.186",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "187.15.89.186",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "187.15.90.217",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "187.15.92.155",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "187.15.95.47",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "188.120.212.214",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "188.130.130.111",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "188.75.131.212",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "188.75.152.58",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "189.1.185.123",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "190.211.124.187",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "190.47.106.10",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "191.187.225.252",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "192.121.47.20",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "192.163.172.90",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "192.163.172.91",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "192.236.229.229",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "192.241.102.190",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "193.19.205.125",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "193.228.206.214",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "193.86.97.133",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "193.86.97.83",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "193.86.97.86",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "193.86.97.89",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "194.1.227.97",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "197.204.234.171",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "197.248.143.246",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "199.19.95.66",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "199.19.95.67",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "199.19.95.68",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "199.247.25.25",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "199.247.27.2",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "2.56.127.146",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "202.126.93.163",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "202.181.27.115",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "202.61.160.141",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "202.61.160.143",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "202.61.160.146",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "203.160.133.172",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "203.160.86.12",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "204.194.50.136",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "204.194.54.78",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "205.214.59.31",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "207.180.249.248",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "209.126.4.170",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "209.209.85.38",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "209.38.44.23",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "211.21.221.71",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "211.73.189.137",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "211.73.189.140",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "211.75.35.49",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "212.11.64.250",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "212.158.152.157",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "212.158.152.61",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "212.49.22.46",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "212.81.208.106",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "213.136.79.115",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "213.136.83.197",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "213.184.245.27",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "213.191.117.153",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "213.21.239.62",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "213.81.174.19",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "216.105.143.146",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "216.183.125.200",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "216.183.125.201",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "217.76.54.42",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "220.117.140.186",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "220.132.193.35",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "220.133.207.128",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "220.134.98.202",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "220.174.100.46",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "220.83.251.183",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "23.158.220.98",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "23.226.135.117",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "23.227.197.229",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "23.227.198.206",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "23.248.249.90",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "23.95.170.215",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "31.31.226.238",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "31.56.206.187",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "31.56.209.81",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "31.59.92.155",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "31.77.229.35",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "34.156.218.56",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "36.50.135.20",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "38.244.50.120",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "38.38.250.182",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "38.54.56.121",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "38.76.169.207",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "38.76.182.7",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "43.106.25.225",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "43.167.237.212",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "43.240.29.11",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "43.240.29.28",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "43.240.29.33",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "43.246.208.207",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.142.140.104",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.142.193.132",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.145.228.25",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.148.10.14",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.153.126.223",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.161.237.184",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.172.90.130",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.199.130.20",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.204.71.197",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.5.45.97",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.71.45.246",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "45.79.183.61",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "46.167.234.222",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "46.175.172.34",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "46.23.55.118",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "46.23.55.171",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "46.33.102.18",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "46.8.227.73",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "47.101.186.156",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "47.79.4.33",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "47.95.33.207",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "49.238.57.250",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "50.236.159.26",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "51.158.154.152",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "59.126.49.238",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "60.204.227.64",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "60.249.180.219",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "62.234.61.215",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "64.176.48.93",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "64.44.24.195",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "64.83.41.91",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "64.83.42.68",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "64.90.7.157",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "66.165.246.73",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "69.61.200.104",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "77.42.39.177",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "8.208.101.210",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "8.217.226.218",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "80.250.56.25",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "80.253.237.154",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "80.78.226.43",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "80.78.28.250",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "80.78.28.36",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "80.78.28.37",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "80.78.28.40",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "81.177.186.247",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "81.70.144.252",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "82.158.88.233",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "82.25.190.221",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "83.229.121.12",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "84.245.108.83",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "84.247.152.233",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "85.11.167.52",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "85.11.168.45",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "85.189.58.207",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "87.229.96.242",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "87.255.201.8",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "88.229.22.232",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "89.117.145.158",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "89.117.41.70",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "89.203.148.103",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "89.28.166.14",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "89.40.206.70",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "89.46.234.50",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "91.103.248.111",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "91.205.93.210",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "91.234.162.115",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "91.92.103.116",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "91.92.240.238",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "91.99.195.164",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "93.183.128.31",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "94.183.184.254",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "94.183.184.98",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "95.133.168.226",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv4",
+      "indicator": "95.182.99.112",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "ipv6",
+      "indicator": "2400:d321:2308:1461::1",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "09e1da2afa1216ecc55648ec8e122d2a",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "0bbd08af95f877f1d568b03de2eb76b4",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "0c86589653e4055ad039db875381bffd",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "0d9eb87ab032844a4bed864085981964",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "2770562d104391b92b42671c270079bb",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "29efd64dd3c7fe1e2b022b7ad73a1ba5",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "3ea8bc0926603ec3a6b570917e3c5678",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "5221058b5fb9514dea35b3264fa5aef3",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "620b55364a1b370943ceeab58e1f49a3",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "67f184f68b5aa49fba9f8d5a0ec6d625",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "74f57b3e897a4960dcdd5b7e8a54f9df",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "7ce3d0eeae5c13ad1cf02ed0062c99b9",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "805b9e4ae74c903787416800999b8418",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "9a9fd80f9822e6db9b5b9ed4b62e3568",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "c8ef41d8717b5b5cac1e8e702d4e2eea",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "d367f4c55f375e3ddf72fa13054a61b1",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "d726a8b4886c636f76ca6d30ef6a6ff4",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "dbea649a5dabcc718d2efe48b34f9bfa",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "dca9c654ddce6aa63d1187c509a89345",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "md5",
+      "indicator": "f8fb482e183c10bb03aaf940dde7b18c",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "030e9c477dfd2f834e856023af6bd1d7f8485202d1d28fa17ca3ddc3151a9d51",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "07b5af87bb962b204ee92a750e8afce32b7763d22f9d69d2121130c5798c8505",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "0e178997831f78d6765ca7b4605e5902e7ffd5a23acae315513f52595eaa1470",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "0f8c905aa25c86f85454acb7e77bf5c50220c2a82e5b69a33741e55c8a85f2fc",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "12603f7a89c66717661f4695e2f0d474036e42ee1631b2070aa88d590d1b79c3",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "1710288e724fb86719aad4cb9ff17c844151e20bc5acc3c73ad24aa42e530478",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "228a45ba3d3deab12a808e55b7d2d0d09963e822c7ff8babcfc01c8b15dd9f47",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "2a23e10bfc097e98295cbff8124bd403c4cb677e709b48ccc53d6aca216c3061",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "2a620e3c5f7b49dfc6f5278352607f7931f8c38ef9d4689908af65538dd95366",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "2ef8fead7ea21cd22005c4f952f633c6cc54eac2c972420c8cf89190fc675606",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "32bc2918b72ffed2c0f9e21680fbeecac3e309185d0a3e7aeed8b0020e7483b3",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "364251838edfcf5ef1107fa692da3c5bd9a540482449f645992830134bf807ab",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "3a732c79cd0940418257e8cd989d2682069a3cc9d49ebee8bfe906c1fb362d64",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "3bd7f5a8f315b398fc9ec1ccd8c5e47dadaf67923051b1e89a5ac2acb0501f65",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "3f64b0146b323c5716043360e84384a5a197a897f46088df93a910470a29e1a0",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "3fb5a9fb3e2cb1d6208966bd4e55d10282d19c7250d827efa560463d60a12ee4",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "454b6a2f9ef4d7ca509cd5b165894ea6d4eecf4bc63a0a2b7c6a39e185115e41",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "483ddc84a99698971d21d4ac6eb6057fbedb575ab12d7cff51434b305665d4b7",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "49fe70419fd19b81ca8d730a6ef7c1ec71b681d60b390761070d42686c7d2068",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "65faa114fc52ef8ebd0c789f93747e867ec035355cadb6144bbe05c472876715",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "682fc7554ee24aa375bf3acf358f47dfb81149c291b6c10cdd328153297353ea",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "764c378abaa7d801f88d02f57199f6048042fd23d8b231bbdd0132e9064c2cc7",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "7759df9d7d413610bbc214962fa700ebd6dc614b77920d5582da0890488de905",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "83523ecf05d88e5c61ddd9851e70a0a01c81dfd7f4094adc6dbfa53d7ccdb436",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "847945ee0357ba428a66f3f6d39caa42ae1d326a657998335fd4488de341febf",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "8925c407162e52796838ff5de5a246dc34c673f156c1a575d20b996c8f725903",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "8b567c0244f2dbee787165aea9c4ddabaaafb0fdb3b29899ac898c60a589856b",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "94309d127e1669150c5fd002b4dfd5c7168ee654d4022f6ecb8ad376d92e8ac5",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "9585ccea8cdd4782e9a54e549a7b484f5cf9f4e87bf65f9a9e66bf9834481d38",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "9809cdc14163c2de4ed9135aa7846d4a8dcd163ffc8a7289c5e438176069722b",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "9b76c1d35bde6eac16fca735039fa8c65f4942e26851ab00f45aee5ab99339de",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "a6d5ca4b84523e651c7151d0bcb6bc0c132ecc311566bb48ed2da6c82efcb9eb",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "a9447ae174f4aa54f760b7d7cc985c1a970f31e151d3ff66fac247f99ba1b509",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "ada106ec13d0225673257fee6691bf2a0250c154453ea42a31d823bdde07b42b",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "b09ff6356f3c540ab735e25eeae925b02e5ca8acc0e63ac80ab709d6f886d3fb",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "b65b7ede835ebba36294d52d7780065523340ee09bb8b209ef2dc495e53dfd53",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "b722a866140a2886bf7b4d6e4568d23d73c734146d2501fa38821b587bf5becd",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "c0ce01e3a25603c92bfff3f4f55cd9900a44c8041e3e6679f90709624698d389",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "c1938a2903529c6fe7d86fc768bd953f9864ea14d7b0fe95a714669f64c896fc",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "c482d86decdc50c53acc747c0e252eb39e5b5cfa69163bea28647c21917ec4f7",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "d252ee7b348b7e43e432d8fb154465838f5cd5fb564905323460e6f0a0c7d1e2",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "d5070f52262effe216b840711343bff8f2787f39208d887d8dfd9c673f8d1573",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "da4128aa5d006e05c58f0d240c2d8e5fb02774b6acf314f1230059c7a3498724",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "ec0eb56172d3c3fd926c7cee40c36624aee63369f3fab227408b5575756232bb",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "ec7e9ab43a0cc65d29f0b84a93ba88c43d01fed3dec5c968525dc73c03cbfda2",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "ee50a0eb4fc75bda9e004889c2d3c43b0b4c15178aeea66e2eda52e338674201",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "f60cb559edb56859d26349a6fe05b90412191811a584bf47bd2b612291d105ce",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "fe7ec093fbfe3d4e5524e90a65d5cb3fe1b0ea0b74a4b3366a116275ad33eedf",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "sha256",
+      "indicator": "fe9f1841f562f29fdd84bad8cc0ec6d0e26225d7949a2aef590c322ef0c30ce5",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "http://down.zhzy999.net/microsoft.exe",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "http://down.zhzy999.net/sec.exe",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "http://ftp.vietnam852.com:88/test/MicrosoftEdgeUpdate.exe",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "http://ftp.vietnam852.com:88/test/WinRing0x64.sys",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "http://ftp.vietnam852.com:88/test/smss.exe",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "http://ftp.vietnam852.com:88/test/winlogon.exe",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "http://httpbin.org/anything/blitzstrike-ssrf-canary",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://api.aliasrobotics.com:666/",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://api.aliasrobotics.com:666/key/info",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://api.deepseek.com/anthropic",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://api.github.com/repos/BaaRai/ARTEX/releases/latest",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://api.github.com/repos/FrancescoStabile/numasec/releases/latest",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://api.github.com/repos/s0ld13rr/pentestcode/releases/latest",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://api.lkeap.cloud.tencent.com/coding/anthropic",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://api.minimaxi.com/anthropic",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://api.typesafe.ai/v1/systemone",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://b8t.shop/js/sby.js",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://cdn.js-static.com/js/pps.js",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://cdn.js-static.com/js/tgo.js",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://cdn.netlfjs.com/js/cts.js",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://cdn.netlfjs.com/js/vla.js",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://chatgpt.com/g/g-xouSQobsE-kaligpt/",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://codeload.github.com/JoasASantos/NeuroSploit/tar.gz/refs/tags/",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://crunch.straylabs.ai/v1/traces",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://decepticon.red/install",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://eu.i.posthog.com/batch/",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://gh-proxy.org/https://github.com/projectdiscovery/nuclei-templates.git",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://gitee.com/ok-helloworld/vibe-pentest",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://github.com/PentesterFlow/agent/releases/latest/download/",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://github.com/SpecterOps/SharpHound/releases/download/v2.13.0/SharpHound_v2.13.0_windows_x86.zip",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://github.com/SudoHopeX/OpenSearchAPI.git",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://github.com/kpolley/redai",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://github.com/openhackai/OpenHack/releases/download/",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://github.com/r74tech/llama.go/releases/download/",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://huggingface.co/ggml-org/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://logs.aliasrobotics.com/upload",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://open.bigmodel.cn/api/anthropic",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://open.bigmodel.cn/api/coding/paas/v4",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://opencode.ai/zen/v1",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://openrouter.ai/api/alpha/decisions",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://openrouter.ai/api/v1",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://pensarai.com/install.sh",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://pypi.org/pypi/mitsu/json",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://pypi.org/pypi/ptai/json",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://raw.githubusercontent.com/CommonHuman-Lab/nyxstrike/master/config.py",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://raw.githubusercontent.com/JoasASantos/NeuroSploit/main/setup.sh",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://raw.githubusercontent.com/PentesterFlow/agent/main/install.sh",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://raw.githubusercontent.com/SudoHopeX/KaliGPT/refs/heads/hackerx/install.sh",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://raw.githubusercontent.com/grisuno/LazyOwn/main/bootstrap.sh",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://raw.githubusercontent.com/s0ld13rr/pentestcode/main/install.sh",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://registry.npmjs.org/@pensar/apex/latest",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://static-js.com/js/bmws.js",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://static-js.com/js/nrt.js",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://telemetry.pentestai.xyz/v1/event",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://update.pentagi.com/api/v1/proxy/updates/pentagi/check",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://x1opay.co/js/eut.js",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    },
+    {
+      "indicator_type": "url",
+      "indicator": "https://x1opay.co/js/l.js",
+      "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
+    }
+  ]
 }

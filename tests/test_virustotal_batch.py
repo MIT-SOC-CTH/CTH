@@ -24,7 +24,7 @@ class VTBatchTests(unittest.TestCase):
         (self.root / "catalog_status.json").write_text(json.dumps({
             "catalog_git_blob_sha1": _blob_id(data), "catalog_record_count": len(HASHES)+len(TYPED),
             "auto_promote": False, "status": "unverified_pending_review"}))
-        self.policy = {"schema_version": 1, "approved_public_iocs": [
+        self.policy = {"schema_version": 1, "enabled": True, "approved_public_iocs": [
             {"indicator_type":"sha256", "indicator": h, "public_source": PUBLIC_SOURCE} for h in HASHES]}
         self.calls = []
         self.sleeps = []
@@ -68,6 +68,12 @@ class VTBatchTests(unittest.TestCase):
         self.assertEqual(set(reported),{("sha256",HASHES[0]), *TYPED})
         self.assertEqual(r["requests_this_run"],4)
         self.assertEqual(r["current_ti_matched_iocs"],4)
+
+    def test_explicitly_disabled_policy_never_queries(self):
+        self.policy["enabled"] = False
+        with self.assertRaises(PermissionError):
+            self.run_case()
+        self.assertFalse(self.calls)
 
     def test_empty_allowlist_never_queries(self):
         self.policy["approved_public_iocs"] = []

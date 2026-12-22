@@ -2,8 +2,11 @@
 
 Personal, non-commercial use only. This stage is **disabled by default**:
 the repo variable `CTH_VT_AUTOMATION_ENABLED` must be explicitly set to
-`true` and the exact allowlist in `config/virustotal_public_iocs.json`
-must be authorized and nonempty. The stage only runs on a scheduled
+`true`, the `enabled` configuration flag must be explicitly true, and the
+exact allowlist in `config/virustotal_public_iocs.json` must be authorized
+and nonempty. The initial 499 entries, cleared on December 22, 2026, were
+matched against a pinned public upstream snapshot. Future catalog additions
+are not automatically allowlisted. The stage only runs on a scheduled
 main-branch refresh, never in PR CI or manual production runs. Keep the
 existing public-feed integration independent.
 

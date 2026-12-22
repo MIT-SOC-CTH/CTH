@@ -207,13 +207,21 @@ jobs:
       contents: read
       actions: read
     outputs:
+      enabled: ${{ steps.activation.outputs.enabled }}
       report_digest: ${{ steps.report.outputs.digest }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
+      - name: Verify explicit configuration activation
+        id: activation
+        run: |
+          enabled=$(python -c 'import json; print("true" if json.load(open("config/virustotal_public_iocs.json")).get("enabled") is True else "false")')
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+          if [ "$enabled" = false ]; then echo "VirusTotal remains disabled in committed configuration."; fi
       - name: Verify prepared catalog and retrieve optional prior result
+        if: steps.activation.outputs.enabled == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           EXPECTED_DIGEST: ${{ needs.prepare.outputs.manifest_digest }}
@@ -227,6 +235,7 @@ jobs:
             git show FETCH_HEAD:virustotal_cross_reference_results.json > previous-vt.json
           fi
       - name: Query bounded approved public IOCs
+        if: steps.activation.outputs.enabled == 'true'
         id: report
         env:
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
@@ -236,13 +245,14 @@ jobs:
           python -m scripts.agentic_ai.enrichment.virustotal_batch "${args[@]}"
           echo "digest=$(sha256sum virustotal-batch-report/report.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: steps.activation.outputs.enabled == 'true'
         with:
           name: virustotal-batch-report
           path: virustotal-batch-report/report.json
           retention-days: 7
           if-no-files-found: error
   publish_virustotal:
-    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && vars.CTH_VT_AUTOMATION_ENABLED == 'true'
+    if: needs.virustotal.outputs.enabled == 'true' && github.event_name == 'schedule' && github.ref == 'refs/heads/main' && vars.CTH_VT_AUTOMATION_ENABLED == 'true'
     needs: virustotal
     runs-on: ubuntu-latest
     timeout-minutes: 4
