@@ -2497,5 +2497,6 @@
       "indicator": "https://x1opay.co/js/l.js",
       "public_source": "https://github.com/ThreatDefence/agentic-attack-detections/blob/2200180bcb1874b16d3c5dfe8f8a11c09fb43d5d/iocs/indicators.csv"
     }
-  ]
+  ],
+  "auto_include_future_public_upstream_iocs": true
 }
