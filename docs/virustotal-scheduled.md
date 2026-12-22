@@ -6,9 +6,11 @@ the repo variable `CTH_VT_AUTOMATION_ENABLED` must be explicitly set to
 exact allowlist in `config/virustotal_public_iocs.json` must be authorized
 and nonempty. The initial 499 entries, cleared on December 22, 2026, were
 matched against a pinned public upstream snapshot. New catalog entries are discovered from the sealed upstream review snapshot.
-They are queued for clearance by default; setting
-`auto_include_future_public_upstream_iocs: true` requires explicit standing
-permission to disclose future public values to VirusTotal. This optional
+Shehan explicitly authorized recurring queries of future eligible values
+from this same public upstream catalog on Dec 22, 2026; the configuration
+therefore sets `auto_include_future_public_upstream_iocs: true`. Turning
+that flag off queues new values for clearance instead. Scheduled activation
+remains independently disabled. This optional
 mode only derives values from the verified prepared public upstream catalog,
 excludes invalid/unsupported and reserved hostnames, and never includes URL
 query strings, fragments or credentials. The public source URL and snapshot
