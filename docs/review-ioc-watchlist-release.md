@@ -152,3 +152,10 @@ catalog status, candidate lifecycle state, separate approved registry,
 source configuration, and [third-party notice](agentic-ai-third-party-notices.md)
 remain tracked. Do not open untrusted CSV directly in spreadsheet software
 without formula-safe import; never visit indicator URLs.
+
+## Optional VirusTotal stage
+
+A separately gated [scheduled VirusTotal adapter](virustotal-scheduled.md)
+can cross-reference explicitly cleared public IPs, SHA-256/MD5 hashes,
+domains and URLs. It is disabled by default, and the prepared catalog,
+keyless TI report and approved registry are independent of its execution.

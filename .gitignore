@@ -21,3 +21,7 @@ __pycache__/
 /abusech-review-report/
 /artex-pilot-results/
 /catalog-main/
+/virustotal-review-report/
+/virustotal-batch-report/
+/previous-vt.json
+/vt-publication/
