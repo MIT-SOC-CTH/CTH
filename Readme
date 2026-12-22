@@ -29,3 +29,7 @@ catalog. It must match both CSVs before the repository update is published.
 The scheduled refresh also publishes [TI cross-reference results](https://github.com/MIT-SOC-CTH/CTH/blob/automation/ti-crossref-results/cross_reference_results.json)
 on a separate report-only branch after the first eligible run. Current
 exact provider matches are recorded automatically; the report is not a blocklist.
+
+For private lab distribution, see the [STIX 2.1 exporter](docs/stix-export.md)
+and [read-only TAXII 2.1 lab prototype](docs/taxii-lab.md).
+Neither exports an authorized blocklist or deploys a production server.
