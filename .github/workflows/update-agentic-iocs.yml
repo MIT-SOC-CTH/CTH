@@ -96,3 +96,74 @@ jobs:
               ;;
             *) exit 1 ;;
           esac
+  crossref:
+    # Live public-source downloads are never executed as part of PR CI.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      due: ${{ steps.cooldown.outputs.due }}
+      report_digest: ${{ steps.report.outputs.digest }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Check feed download cooldown
+        id: cooldown
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=automation/ti-crossref-results
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [ -n "$remote" ]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            git show FETCH_HEAD:cross_reference_results.json > previous-crossref.json
+            due=$(python -m scripts.agentic_ai.crossref_due --previous previous-crossref.json)
+          else
+            due=$(python -m scripts.agentic_ai.crossref_due)
+          fi
+          echo "due=$due" >> "$GITHUB_OUTPUT"
+          if [ "$due" = false ]; then echo "Public feeds cooldown active; existing results retained."; fi
+      - name: Retrieve and verify exact prepared catalog
+        if: steps.cooldown.outputs.due == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_DIGEST: ${{ needs.prepare.outputs.manifest_digest }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n operational-review-report -D operational-report
+          python -m scripts.agentic_ai.publication_integrity verify operational-report --expected "$EXPECTED_DIGEST"
+      - name: Compare prepared catalog against public sources
+        id: report
+        if: steps.cooldown.outputs.due == 'true'
+        run: |
+          python -m scripts.agentic_ai.enrichment.public_feed_review --catalog-dir operational-report --allow-partial
+          echo "digest=$(sha256sum public-feed-review-report/report.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: steps.cooldown.outputs.due == 'true'
+        with:
+          name: public-feed-review-report
+          path: public-feed-review-report/report.json
+          retention-days: 7
+          if-no-files-found: error
+  publish_crossref:
+    if: needs.crossref.outputs.due == 'true' && github.ref == 'refs/heads/main'
+    needs: crossref
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Retrieve and publish verified report only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_DIGEST: ${{ needs.crossref.outputs.report_digest }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n public-feed-review-report -D crossref-publication
+          bash scripts/agentic_ai/publish_crossref_result.sh crossref-publication/report.json "$EXPECTED_DIGEST"
