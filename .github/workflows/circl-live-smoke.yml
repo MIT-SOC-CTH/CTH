@@ -1,28 +1,68 @@
 name: CIRCL controlled live smoke
 on:
   workflow_dispatch:
+    inputs:
+      candidate_kind:
+        description: One public candidate type
+        type: choice
+        options: [sha256, md5, ipv4, ipv6, domain]
+        required: true
+        default: sha256
+      candidate:
+        description: One already public IOC from the catalog
+        type: string
+        required: true
+      confirm_public_dataset:
+        description: I authorize this public IOC lookup and possible community dataset inclusion
+        type: boolean
+        required: true
+        default: false
+      confirm_personal_terms:
+        description: I have reviewed VirusTotal personal API terms and quota
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: circl-controlled-smoke
+  group: vt-personal-pilot
   cancel-in-progress: false
 jobs:
-  smoke:
-    if: ${{ false }}
+  virustotal:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/virustotal-public-pilot' && inputs.confirm_public_dataset && inputs.confirm_personal_terms }}
+    environment: vt-personal-pilot
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 4
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          path: catalog-main
+          sparse-checkout: data/agentic-ai
+          persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
-      - run: python -m scripts.agentic_ai.enrichment.live_smoke
-      - if: always()
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      - name: Query one cleared public IOC
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          CTH_VT_KIND: ${{ inputs.candidate_kind }}
+          CTH_VT_PUBLIC_IOC: ${{ inputs.candidate }}
+          CTH_VT_PUBLIC_CONFIRMED: ${{ inputs.confirm_public_dataset }}
+          CTH_VT_PERSONAL_CONFIRMED: ${{ inputs.confirm_personal_terms }}
+        run: python -m scripts.agentic_ai.enrichment.virustotal_review --catalog-dir catalog-main/data/agentic-ai
+      - name: Verify protected repository data
+        if: always()
+        run: |
+          git diff --exit-code HEAD -- data/agentic-ai config/
+          git -C catalog-main diff --exit-code HEAD -- data/agentic-ai
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
         with:
-          name: circl-live-smoke-report
-          path: circl-smoke-report/report.json
+          name: virustotal-review-report
+          path: virustotal-review-report/report.json
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: ignore
