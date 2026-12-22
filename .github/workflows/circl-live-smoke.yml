@@ -5,7 +5,7 @@ on:
       provider:
         description: 'One read-only threat intelligence provider'
         type: choice
-        options: [circl, threatfox, malwarebazaar]
+        options: [circl, threatfox, malwarebazaar, public_feeds]
         default: circl
         required: true
       candidate_sha256:
@@ -65,6 +65,13 @@ jobs:
           PUBLIC_CONFIRMED: ${{ inputs.confirm_public_submission }}
           COMMUNITY_CONFIRMED: ${{ inputs.confirm_community_terms }}
         run: |
+          if [[ "$PROVIDER" == public_feeds ]]; then
+            if [[ -n "$HASH" || -n "$DOMAIN" ]]; then
+              echo "::error::Leave indicator fields empty for the public feeds comparison."
+              exit 1
+            fi
+            exit 0
+          fi
           if [[ "$PUBLIC_CONFIRMED" != true ]]; then
             echo "::error::Confirm the IOC is public and authorized for the selected provider."
             exit 1
@@ -146,5 +153,37 @@ jobs:
         with:
           name: abusech-live-candidate-report
           path: abusech-review-report/report.json
+          retention-days: 7
+          if-no-files-found: ignore
+  public_feeds:
+    needs: preflight
+    if: ${{ inputs.provider == 'public_feeds' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          path: catalog-main
+          sparse-checkout: data/agentic-ai
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Compare current catalog locally against public IP feeds
+        run: python -m scripts.agentic_ai.enrichment.public_feed_review --catalog-dir catalog-main/data/agentic-ai
+      - name: Verify catalog, review data and configuration remain unchanged
+        if: always()
+        run: |
+          git diff --exit-code HEAD -- data/agentic-ai config/
+          git -C catalog-main diff --exit-code HEAD -- data/agentic-ai
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: public-feed-review-report
+          path: public-feed-review-report/report.json
           retention-days: 7
           if-no-files-found: ignore
