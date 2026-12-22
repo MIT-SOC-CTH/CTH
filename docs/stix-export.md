@@ -71,15 +71,15 @@ evidence. Test records are fictitious and must never be distributed.
 
 The [TAXII 2.1 lab prototype](taxii-lab.md) now implements local authenticated
 read-only retrieval and persistence from the same verified report selectors.
-The offline bundle format below is not itself the versioned server store.
+The offline bundle format is not itself the versioned server store.
 
 SCO IDs follow the STIX 2.1 deterministic ID convention. Indicator IDs and
 bundle IDs are fresh UUIDv4 in this offline prototype. **Do not publish this
-prototype into a continuously polled collection** instead use the lab version store, which implements persistent Indicator IDs,
-version history, evidence lifetime and retirement semantics, and incremental TAXII retrieval. The server needs
-HTTPS authentication, separate collections, discovery, API root, collection
-list, objects/manifest, paging, and `added_after` semantics tested with real
-clients. The existing repo is private; no raw GitHub URL is a TAXII server.
+prototype into a continuously polled collection.** Use the lab version store
+for persistent Indicator IDs, version history, evidence lifetime and retirement.
+The local server implements HTTPS authentication, collections, discovery,
+API root, objects/manifest, paging, and `added_after` semantics; an independent
+TAXII client has been exercised, but vendor interoperability remains untested. The existing repo is private; no raw GitHub URL is a TAXII server.
 
 Start with a personal lab and a read-only detection collection. For firewall
 external lists, build separately authorized enforcement-only feeds; neither
