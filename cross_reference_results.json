@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "completed_at": "2026-12-22T06:39:32.857623+00:00",
+  "catalog_git_blob_sha1": "3f77860e4089ff691c0f8e27cc5fd15bc9698d00",
+  "catalog_rows": 500,
+  "distinct_public_ips_reviewed": 283,
+  "sources": {
+    "sans_dshield": {
+      "url": "https://feeds.dshield.org/feeds/top10.txt",
+      "attribution": "SANS Technology Institute, Internet Storm Center, https://isc.sans.edu",
+      "coverage": "top source IPs; limited sample of observed activity",
+      "max_age_hours": 24,
+      "claim": "reported_attack_source",
+      "retrieved_at": "2026-12-22T06:39:32.251608+00:00",
+      "status": "success",
+      "freshness": "stale",
+      "file_fresh_until": "2026-12-14T23:04:45+00:00",
+      "feed_ip_count": 13,
+      "match_count": 0,
+      "response_sha256": "90e70a06d3311a543fcf4323795443b177dd7a7fe4b84dea24c3f1a54c114c3f",
+      "last_modified": "Sun, 13 Dec 2026 23:04:45 GMT"
+    },
+    "blocklist_de": {
+      "url": "https://lists.blocklist.de/lists/all.txt",
+      "attribution": "blocklist.de, https://www.blocklist.de/en/export.html",
+      "coverage": "provider-reported attack activity within the last 48 hours and listed spam networks",
+      "max_age_hours": 2,
+      "claim": "reported_attack_or_spam_source",
+      "retrieved_at": "2026-12-22T06:39:32.251608+00:00",
+      "status": "success",
+      "freshness": "current",
+      "file_fresh_until": "2026-12-22T08:12:02+00:00",
+      "feed_ip_count": 30155,
+      "match_count": 1,
+      "response_sha256": "6f7878a647db997319be3e9348e4d8dbd71aef94807f5f7ce8e5683edb564cdf",
+      "last_modified": "Tue, 22 Dec 2026 06:12:02 GMT"
+    }
+  },
+  "matches": [
+    {
+      "indicator": "45.148.10.14",
+      "provider_listings": [
+        "blocklist_de"
+      ],
+      "current_provider_listings": [
+        "blocklist_de"
+      ],
+      "provider_file_fresh_until": {
+        "blocklist_de": "2026-12-22T08:12:02+00:00"
+      },
+      "match_scope": "exact_ip",
+      "disposition": "ti_matched",
+      "analyst_review_required_for_cross_reference": false,
+      "provider_claims": [
+        "reported_attack_or_spam_source"
+      ],
+      "maliciousness": "provider_reported_activity",
+      "verified_independent_groups": 0,
+      "approved_for_blocking": false
+    }
+  ],
+  "matched_distinct_ips": 1,
+  "current_ti_matched_ips": 1,
+  "historical_or_undated_matched_ips": 0,
+  "all_feeds_current": false,
+  "no_match_means_safe": false,
+  "maliciousness": "not_assessed",
+  "framework_attribution": "not_assessed",
+  "promoted": 0,
+  "passed": true
+}
