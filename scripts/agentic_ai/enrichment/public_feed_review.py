@@ -105,19 +105,23 @@ def parse_ips(raw):
     return values
 
 
-def feed_freshness(last_modified, now, max_age_hours):
+def _file_timestamp(last_modified):
     if not last_modified:
-        return "unknown"
+        return None
     try:
         modified = parsedate_to_datetime(last_modified)
         if modified.utcoffset() is None:
-            return "unknown"
-        age = now - modified.astimezone(timezone.utc)
-        if age < -timedelta(minutes=5):
-            return "unknown"
-        return "current" if age <= timedelta(hours=max_age_hours) else "stale"
+            return None
+        return modified.astimezone(timezone.utc)
     except (ValueError, TypeError, OverflowError):
+        return None
+
+
+def feed_freshness(last_modified, now, max_age_hours):
+    modified = _file_timestamp(last_modified)
+    if modified is None or now - modified < -timedelta(minutes=5):
         return "unknown"
+    return "current" if now - modified <= timedelta(hours=max_age_hours) else "stale"
 
 
 def run(root, output, transport=download, clock=lambda: datetime.now(timezone.utc)):
@@ -136,7 +140,11 @@ def run(root, output, transport=download, clock=lambda: datetime.now(timezone.ut
             values = parse_ips(raw)
             hits = candidates & values
             freshness = feed_freshness(modified, clock(), spec["max_age_hours"])
-            source.update(status="success", freshness=freshness, feed_ip_count=len(values), match_count=len(hits),
+            modified_at = _file_timestamp(modified)
+            fresh_until = ((modified_at + timedelta(hours=spec["max_age_hours"])).isoformat()
+                           if modified_at is not None and freshness != "unknown" else None)
+            source.update(status="success", freshness=freshness, file_fresh_until=fresh_until,
+                          feed_ip_count=len(values), match_count=len(hits),
                           response_sha256=hashlib.sha256(raw).hexdigest(),
                           last_modified=modified)
             for address in hits:
@@ -151,6 +159,7 @@ def run(root, output, transport=download, clock=lambda: datetime.now(timezone.ut
             "indicator": address,
             "provider_listings": names,
             "current_provider_listings": current,
+            "provider_file_fresh_until": {name: sources[name]["file_fresh_until"] for name in current},
             "match_scope": "exact_ip",
             "disposition": "ti_matched" if current else "historical_or_undated_listing",
             "analyst_review_required_for_cross_reference": False if current else None,

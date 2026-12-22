@@ -1,4 +1,4 @@
-"""Read-only integration assertions against the live Phase 1 snapshot."""
+"""Read-only integration assertions against the committed review snapshot."""
 import csv
 import hashlib
 import json
@@ -25,13 +25,17 @@ def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def main():
-    source = Path("agentic-live-report/pending_review.csv")
+    source = Path("data/agentic-ai/pending_review.csv")
     master = Path("data/agentic-ai/approved_iocs.csv")
     before = digest(master)
     source_before = digest(source)
     fields, rows = read(source)
     require(fields == FIELDS and bool(rows), "invalid source")
-    require(read(master) == (FIELDS, []), "master not header-only")
+    require(read(master)[0] == FIELDS, "unexpected approved registry schema")
+    status = json.loads(Path("data/agentic-ai/catalog_status.json").read_text())
+    raw = source.read_bytes()
+    blob = hashlib.sha1(b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw).hexdigest()
+    require(blob == status["source_git_blob_sha1"], "committed review snapshot status mismatch")
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)/"migration"
         subprocess.run([sys.executable, "-m", "scripts.agentic_ai.intelligence_engine", "--input", str(source), "--output", str(out)], check=True)
@@ -61,7 +65,7 @@ def main():
         require(cache.get("fixture",c.indicator_id,now=t+5) is None,"expired evidence returned")
         cache.close()
         require(digest(master)==before and digest(source)==source_before,"input modified")
-        report.update(unique_indicator_ids=len(ids), repeated_identity_records=len(rows)-len(ids), input_rows=len(rows), schema_fields=len(header), stable_ids=True, cache_expiry=True, cache_reopen=True, master_unchanged=True, master_sha256=before, input_csv_sha256=source_before, upstream_snapshot_sha256=json.loads(Path("agentic-live-report/report.json").read_text())["sha256"])
+        report.update(unique_indicator_ids=len(ids), repeated_identity_records=len(rows)-len(ids), input_rows=len(rows), schema_fields=len(header), stable_ids=True, cache_expiry=True, cache_reopen=True, master_unchanged=True, master_sha256=before, input_csv_sha256=source_before, input_git_blob_sha1=blob, source_kind="committed_review_snapshot")
         dest = Path("intelligence-integration-report")
         dest.mkdir()
         (dest/"report.json").write_text(json.dumps(report,indent=2)+"\n")

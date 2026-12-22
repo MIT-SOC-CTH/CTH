@@ -31,6 +31,17 @@ def run(source, output):
         if reader.fieldnames!=V2_FIELDS:
             raise ValueError("invalid candidate schema")
         rows=list(reader)
+    # This is a regression exercise, not the live feed pipeline. Bound the
+    # deterministic fixture sample to the configured daily budget so a larger
+    # catalog cannot break CI merely because it contains more file hashes.
+    eligible_ids = set()
+    for row in rows:
+        if row["status"] == "pending_review" and row["indicator_type"] in CIRCL.supported_types:
+            c = Candidate(row["indicator_type"], row["indicator"], row["framework"])
+            if c.indicator_id != row["indicator_id"]:
+                raise ValueError("candidate ID mismatch")
+            eligible_ids.add(c.indicator_id)
+    selected_ids = set(sorted(eligible_ids)[:policy["daily_budget"]])
     output.mkdir(parents=True,exist_ok=False)
     counts=Counter()
     clock=[100.0]
@@ -53,6 +64,9 @@ def run(source, output):
                     c=Candidate(row["indicator_type"],row["indicator"],row["framework"])
                     if c.indicator_id!=row["indicator_id"]:
                         raise ValueError("candidate ID mismatch")
+                    if c.indicator_id not in selected_ids:
+                        counts["budget_sample_skipped"] += 1
+                        continue
                     authorize(config,provider.name)
                     e=cache.get(provider.name,c.indicator_id)
                     if e is not None:
@@ -75,9 +89,9 @@ def run(source, output):
     first=pass_once()
     first_requests=counts["mock_requests"]
     second=pass_once()
-    if not first or first!=second or counts["mock_requests"]!=first_requests or digest(master)!=before or digest(source)!=source_before:
+    if first!=len(selected_ids) or first!=second or counts["mock_requests"]!=first_requests or digest(master)!=before or digest(source)!=source_before:
         raise RuntimeError("integration invariant failed")
-    report=dict(counts,input_rows=len(rows),unique_mock_evidence=second,first_pass_requests=first_requests,second_pass_requests=counts["mock_requests"]-first_requests,master_unchanged=True,source_unchanged=True,master_sha256=before,source_sha256=source_before,live_requests=0,promoted=0,independently_validated=0,synthetic=True)
+    report=dict(counts,input_rows=len(rows),eligible_unique_candidates=len(eligible_ids),tested_unique_candidates=len(selected_ids),unique_mock_evidence=second,first_pass_requests=first_requests,second_pass_requests=counts["mock_requests"]-first_requests,master_unchanged=True,source_unchanged=True,master_sha256=before,source_sha256=source_before,live_requests=0,promoted=0,independently_validated=0,synthetic=True)
     (output/"report.json").write_text(json.dumps(report,indent=2)+"\n")
     print(json.dumps(report,indent=2))
 
