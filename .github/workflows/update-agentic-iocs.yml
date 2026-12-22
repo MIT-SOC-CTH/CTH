@@ -196,3 +196,65 @@ jobs:
         run: |
           gh run download "$GITHUB_RUN_ID" -n public-feed-review-report -D crossref-publication
           bash scripts/agentic_ai/publish_crossref_result.sh crossref-publication/report.json "$EXPECTED_DIGEST"
+  virustotal:
+    # Explicitly opt in only after approved public IOC entries and a personal key.
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && vars.CTH_VT_AUTOMATION_ENABLED == 'true'
+    needs: prepare
+    environment: vt-scheduled-personal
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      report_digest: ${{ steps.report.outputs.digest }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Verify prepared catalog and retrieve optional prior result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_DIGEST: ${{ needs.prepare.outputs.manifest_digest }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n operational-review-report -D operational-report
+          python -m scripts.agentic_ai.publication_integrity verify operational-report --expected "$EXPECTED_DIGEST"
+          branch=automation/vt-crossref-results
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [ -n "$remote" ]; then
+            git fetch --no-tags origin "refs/heads/$branch"
+            git show FETCH_HEAD:virustotal_cross_reference_results.json > previous-vt.json
+          fi
+      - name: Query bounded approved public IOCs
+        id: report
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: |
+          args=(--catalog-dir operational-report)
+          if [ -f previous-vt.json ]; then args+=(--previous previous-vt.json); fi
+          python -m scripts.agentic_ai.enrichment.virustotal_batch "${args[@]}"
+          echo "digest=$(sha256sum virustotal-batch-report/report.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: virustotal-batch-report
+          path: virustotal-batch-report/report.json
+          retention-days: 7
+          if-no-files-found: error
+  publish_virustotal:
+    if: github.event_name == 'schedule' && github.ref == 'refs/heads/main' && vars.CTH_VT_AUTOMATION_ENABLED == 'true'
+    needs: virustotal
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Publish only the verified VirusTotal report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_DIGEST: ${{ needs.virustotal.outputs.report_digest }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -n virustotal-batch-report -D vt-publication
+          bash scripts/agentic_ai/publish_vt_result.sh vt-publication/report.json "$EXPECTED_DIGEST"

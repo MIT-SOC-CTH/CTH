@@ -1,0 +1,103 @@
+import json
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from scripts.agentic_ai.enrichment.public_feed_review import _blob_id
+from scripts.agentic_ai.enrichment.virustotal_batch import run
+
+NOW = datetime(2026, 12, 22, 8, tzinfo=timezone.utc)
+KEY = "synthetic-key"
+HASHES = [f"{n:064x}" for n in range(1, 8)]
+TYPED = [("ipv4", "8.8.8.8"), ("domain", "example.invalid"), ("url", "https://example.invalid/test")]
+PUBLIC_SOURCE = "https://example.invalid/research"
+
+
+class VTBatchTests(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        rows = "indicator,indicator_type,status\n" + "".join(f"{h},sha256,pending_review\n" for h in HASHES) + "".join(f"{value},{kind},pending_review\n" for kind,value in TYPED)
+        data = rows.encode()
+        (self.root / "agentic_ai_iocs.csv").write_bytes(data)
+        (self.root / "catalog_status.json").write_text(json.dumps({
+            "catalog_git_blob_sha1": _blob_id(data), "catalog_record_count": len(HASHES)+len(TYPED),
+            "auto_promote": False, "status": "unverified_pending_review"}))
+        self.policy = {"schema_version": 1, "approved_public_iocs": [
+            {"indicator_type":"sha256", "indicator": h, "public_source": PUBLIC_SOURCE} for h in HASHES]}
+        self.calls = []
+        self.sleeps = []
+
+    def transport(self, kind, value, key):
+        self.calls.append(value)
+        return 200, json.dumps({"data": {"id": value, "type": "file",
+            "attributes": {"last_analysis_date": int(NOW.timestamp()),
+                           "last_analysis_stats": {"malicious": 3}}}}).encode()
+
+    def run_case(self, previous=None, name="out", now=NOW, transport=None):
+        return run(self.root, self.policy, previous, self.root / name, KEY,
+                   transport or self.transport, clock=lambda: now, sleep=self.sleeps.append)
+
+    def test_bounded_requests_and_cache_new_hashes_first(self):
+        first = self.run_case()
+        self.assertEqual(first["requests_this_run"], 5)
+        self.assertEqual(first["current_ti_matched_iocs"], 5)
+        self.assertEqual(first["pending_unqueried"], 2)
+        self.assertEqual(self.sleeps, [21]*4)
+        second = self.run_case(first, "next", NOW + timedelta(hours=6))
+        self.assertEqual(second["requests_this_run"], 2)
+        self.assertEqual(second["current_ti_matched_iocs"], 7)
+        self.assertEqual(second["attempts_today"], 7)
+        self.assertEqual(len(set(self.calls)), 7)
+
+    def test_all_requested_types_in_one_bounded_batch(self):
+        self.policy["approved_public_iocs"] = [
+            {"indicator_type": k,"indicator": x,"public_source": PUBLIC_SOURCE}
+            for k,x in [("sha256", HASHES[0]), *TYPED]]
+        reported = []
+        def transport(kind, value, key):
+            reported.append((kind, value))
+            obj_type = {"sha256":"file","ipv4":"ip_address","domain":"domain","url":"url"}[kind]
+            ident = HASHES[1] if kind=="url" else value
+            return 200,json.dumps({"data":{"id":ident,"type":obj_type,"attributes":{
+                "url":value if kind=="url" else None,
+                "last_analysis_date":int(NOW.timestamp()),
+                "last_analysis_stats":{"malicious":2}}}}).encode()
+        r=self.run_case(transport=transport)
+        self.assertEqual(set(reported),{("sha256",HASHES[0]), *TYPED})
+        self.assertEqual(r["requests_this_run"],4)
+        self.assertEqual(r["current_ti_matched_iocs"],4)
+
+    def test_empty_allowlist_never_queries(self):
+        self.policy["approved_public_iocs"] = []
+        with self.assertRaises(ValueError):
+            self.run_case()
+        self.assertFalse(self.calls)
+
+    def test_removed_candidate_never_leaves(self):
+        self.policy["approved_public_iocs"].append({"indicator_type":"sha256", "indicator": "f"*64, "public_source": PUBLIC_SOURCE})
+        r = self.run_case()
+        self.assertEqual(r["removed_or_absent_iocs"], 1)
+        self.assertNotIn("f"*64, self.calls)
+
+    def test_rate_limit_stops_and_is_counted(self):
+        def throttled(kind,value,key):
+            self.calls.append(value)
+            return 429,b""
+        r = self.run_case(transport=throttled)
+        self.assertEqual(r["requests_this_run"], 1)
+        self.assertEqual(r["attempts_today"], 1)
+        self.assertEqual(r["stop_reason"], "quota_or_rate_limit")
+
+    def test_previous_daily_cap_and_expired_cached_match(self):
+        previous = {"schema_version": 1, "provider": "virustotal",
+            "attempts_today": 20, "attempt_day": NOW.date().isoformat(),
+            "records": {"sha256|"+HASHES[0]: {"last_attempt_at": (NOW-timedelta(hours=1)).isoformat(),
+                "result":"ti_matched", "analysis_valid_until": (NOW-timedelta(seconds=1)).isoformat(),
+                "approved_for_blocking":False}}}
+        r = self.run_case(previous)
+        self.assertEqual(r["requests_this_run"], 0)
+        self.assertEqual(r["current_ti_matched_iocs"], 0)
+        self.assertEqual(r["records"]["sha256|"+HASHES[0]]["effective_status"], "historical_ti_match")
+        self.assertEqual(r["stop_reason"], "daily_budget_exhausted")
