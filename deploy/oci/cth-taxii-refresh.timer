@@ -1,0 +1,11 @@
+[Unit]
+Description=Check CTH report branches every 15 minutes
+
+[Timer]
+OnBootSec=2min
+OnCalendar=*-*-* *:00/15:00
+Persistent=true
+RandomizedDelaySec=30s
+
+[Install]
+WantedBy=timers.target

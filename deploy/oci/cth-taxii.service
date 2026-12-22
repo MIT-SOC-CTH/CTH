@@ -1,0 +1,33 @@
+[Unit]
+Description=CTH private TLS TAXII 2.1 service
+After=network.target
+ConditionPathExists=/var/lib/cth/state.sqlite3
+
+[Service]
+Type=simple
+User=cth
+Group=cth
+EnvironmentFile=/etc/cth/scope.env
+EnvironmentFile=/etc/cth/taxii.env
+WorkingDirectory=/opt/cth-app
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/usr/bin/bash /opt/cth-app/deploy/oci/serve.sh
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+IPAddressDeny=any
+IPAddressAllow=localhost
+ReadOnlyPaths=/var/lib/cth
+
+[Install]
+WantedBy=multi-user.target
