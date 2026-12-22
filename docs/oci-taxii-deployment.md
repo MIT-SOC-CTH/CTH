@@ -157,18 +157,52 @@ to expose the real endpoint. Replace those placeholders with the authorized
 DNS name and verified test-client CIDRs. Use `caddy validate` **on the VM**
 before any service reload. Do not use TLS skip-verification.
 
-Allow public TCP 443 only from the intended clients (and accommodate the chosen
-ACME validation method); keep 8443 closed and SSH restricted. Caddy handles
-public certificate issuance/renewal for the authorized DNS hostname. If no
-domain is available, evaluate publicly trusted short-lived IP certificates
-with an explicitly supported ACME client and automatic renewal instead;
-do not assume a self-signed certificate will work with Microsoft Sentinel.
-See [Let's Encrypt IP certificates](https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability).
+Keep 8443 closed and SSH restricted. Before opening TCP 443 to authorized
+client CIDRs, select a certificate issuance **and renewal** method. The
+example Caddyfile does not configure DNS validation. Default HTTP-01
+requires public port 80; default TLS-ALPN-01 requires public port 443.
+With port 80 closed and 443 allowlisted to TAXII clients, neither can work.
+
+- **Preferred:** DNS-01 for a personal DNS zone using a compatible
+  [Caddy DNS provider module](https://caddyserver.com/docs/caddyfile/directives/tls#dns).
+  Grant the minimum DNS record permissions needed for validation and store
+  credentials outside Git and chat. Configure the provider for the actual
+  installed Caddy build, test issuance using ACME staging with separate
+  test storage, then verify publicly trusted issuance and automatic renewal.
+  This permits port 80 to stay closed and 443 to remain client-restricted.
+- If DNS-01 is not available, stay on loopback until a separate validation
+  method is approved. An HTTP-01 alternative would require public port 80
+  for certificate validation and redirects only; never proxy TAXII over
+  plain HTTP or broaden port 443 merely for ACME.
+- Without an authorized domain, evaluate publicly trusted short-lived IP
+  certificates with a supporting ACME client and verified automatic renewal.
+  Do not assume a self-signed certificate is supported by Sentinel.
+
+See [Caddy ACME challenges](https://caddyserver.com/docs/automatic-https#acme-challenges)
+and [Let's Encrypt IP certificates](https://letsencrypt.org/2026/01/15/6day-and-ip-general-availability).
+Do not move forward with external connectivity until the HTTPS plan is
+confirmed and its public certificate chain validates.
 
 Validate unauthorized HTTPS requests return 401/404, authorized requests
 return the discovery and API root, incremental poll works over TLS, and
 network restrictions/expiry are honored. Only then set the connector in a
-personal lab workspace using the documented TAXII API root and collection ID.
+personal lab workspace using the Threat Intelligence - TAXII **import**
+connector (not Export). For the first authorized Sentinel lab test:
+
+- API root URL: `https://<approved-host>/cth/` (not the `/taxii2/`
+  discovery endpoint).
+- Keyless collection ID: `9eebdaf6-4832-4ee0-a260-4b794070a978`.
+- Use unique TAXII credentials entered directly in the connector; keep
+  personal VirusTotal disabled.
+- At rollout, verify the current
+  [Microsoft Sentinel TAXII client IPs](https://learn.microsoft.com/en-us/azure/sentinel/connect-threat-intelligence-taxii#ip-allowlisting-for-the-microsoft-sentinel-taxii-client)
+  for the cloud and use them in the firewall and proxy allowlists, not the
+  separate export list.
+- Verify a fresh eligible indicator is actually received in the Threat
+  intelligence pane or `ThreatIntelIndicators` table, then confirm
+  subsequent polling. An empty feed or successful local curl alone is
+  not evidence of end-to-end indicator ingestion.
+
 Do not connect a production firewall or workspace; ensure relevant sources'
 redistribution/usage terms permit the intended feed.
 
