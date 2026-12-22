@@ -1,6 +1,31 @@
 name: CIRCL controlled live smoke
 on:
   workflow_dispatch:
+    inputs:
+      provider:
+        description: 'One read-only threat intelligence provider'
+        type: choice
+        options: [circl, threatfox, malwarebazaar, public_feeds]
+        default: circl
+        required: true
+      candidate_sha256:
+        description: 'One authorized public SHA-256 (CIRCL or MalwareBazaar)'
+        type: string
+        required: false
+      candidate_domain:
+        description: 'One authorized public domain (ThreatFox only)'
+        type: string
+        required: false
+      confirm_public_submission:
+        description: 'I verified this IOC is public and can be sent to the selected provider'
+        type: boolean
+        required: true
+        default: false
+      confirm_community_terms:
+        description: 'I have community API access and reviewed the terms (abuse.ch only)'
+        type: boolean
+        required: true
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -26,3 +51,139 @@ jobs:
           path: circl-smoke-report/report.json
           retention-days: 7
           if-no-files-found: error
+  preflight:
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/feature/agentic-ti-crossref' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check the selected provider and scope
+        shell: bash
+        env:
+          PROVIDER: ${{ inputs.provider }}
+          HASH: ${{ inputs.candidate_sha256 }}
+          DOMAIN: ${{ inputs.candidate_domain }}
+          PUBLIC_CONFIRMED: ${{ inputs.confirm_public_submission }}
+          COMMUNITY_CONFIRMED: ${{ inputs.confirm_community_terms }}
+        run: |
+          if [[ "$PROVIDER" == public_feeds ]]; then
+            if [[ -n "$HASH" || -n "$DOMAIN" ]]; then
+              echo "::error::Leave indicator fields empty for the public feeds comparison."
+              exit 1
+            fi
+            exit 0
+          fi
+          if [[ "$PUBLIC_CONFIRMED" != true ]]; then
+            echo "::error::Confirm the IOC is public and authorized for the selected provider."
+            exit 1
+          fi
+          case "$PROVIDER" in
+            circl|malwarebazaar)
+              if [[ ! "$HASH" =~ ^[0-9a-fA-F]{64}$ || -n "$DOMAIN" ]]; then
+                echo "::error::Enter one SHA-256 and leave the domain empty."
+                exit 1
+              fi
+              ;;
+            threatfox)
+              if [[ -z "$DOMAIN" || -n "$HASH" ]]; then
+                echo "::error::Enter one domain and leave the SHA-256 empty."
+                exit 1
+              fi
+              ;;
+            *)
+              echo "::error::Select a supported provider."
+              exit 1
+              ;;
+          esac
+          if [[ "$PROVIDER" != circl && "$COMMUNITY_CONFIRMED" != true ]]; then
+            echo "::error::Confirm community API access and terms for abuse.ch."
+            exit 1
+          fi
+  candidate:
+    needs: preflight
+    if: ${{ inputs.provider == 'circl' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Run one review-only candidate lookup
+        env:
+          CTH_CANDIDATE_SHA256: ${{ inputs.candidate_sha256 }}
+          CTH_PUBLIC_HASH_CONFIRMED: ${{ inputs.confirm_public_submission }}
+        run: python -m scripts.agentic_ai.enrichment.live_candidate
+      - name: Verify protected repository files
+        if: always()
+        run: git diff --exit-code HEAD -- data/agentic-ai config/
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: circl-live-candidate-report
+          path: circl-candidate-report/report.json
+          retention-days: 7
+          if-no-files-found: ignore
+  abusech:
+    needs: preflight
+    if: ${{ inputs.provider == 'threatfox' || inputs.provider == 'malwarebazaar' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Run one abuse.ch review lookup
+        env:
+          CTH_TI_PROVIDER: ${{ inputs.provider }}
+          CTH_PUBLIC_IOC: ${{ inputs.provider == 'threatfox' && inputs.candidate_domain || inputs.candidate_sha256 }}
+          CTH_PUBLIC_IOC_CONFIRMED: ${{ inputs.confirm_public_submission }}
+          CTH_ABUSECH_ENTITLEMENT_CONFIRMED: ${{ inputs.confirm_community_terms }}
+          ABUSECH_AUTH_KEY: ${{ secrets.CTH_ABUSECH_AUTH_KEY }}
+        run: python -m scripts.agentic_ai.enrichment.live_abusech
+      - name: Verify protected repository files
+        if: always()
+        run: git diff --exit-code HEAD -- data/agentic-ai config/
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: abusech-live-candidate-report
+          path: abusech-review-report/report.json
+          retention-days: 7
+          if-no-files-found: ignore
+  public_feeds:
+    needs: preflight
+    if: ${{ inputs.provider == 'public_feeds' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          ref: main
+          path: catalog-main
+          sparse-checkout: data/agentic-ai
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Compare current catalog locally against public IP feeds
+        run: python -m scripts.agentic_ai.enrichment.public_feed_review --catalog-dir catalog-main/data/agentic-ai
+      - name: Verify catalog, review data and configuration remain unchanged
+        if: always()
+        run: |
+          git diff --exit-code HEAD -- data/agentic-ai config/
+          git -C catalog-main diff --exit-code HEAD -- data/agentic-ai
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: always()
+        with:
+          name: public-feed-review-report
+          path: public-feed-review-report/report.json
+          retention-days: 7
+          if-no-files-found: ignore
