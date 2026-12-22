@@ -101,3 +101,32 @@ may enter the separate approved registry. The temporary five-minute
 scheduler diagnostic workflow has been removed now that scheduled
 executions have been observed; monitor normal IOC refresh run history
 for continued delivery.
+
+## Automatic keyless TI cross-reference
+
+The six-hour scheduled and manual refresh now compares the sealed, newly
+prepared catalog locally with the fixed public [DShield feed](https://isc.sans.edu/feeds_doc.html)
+and [blocklist.de feed](https://www.blocklist.de/en/export.html). No API key,
+candidate submission, sample retrieval or indicator connection is involved.
+PR CI runs only offline tests, not these downloads. Repeated refreshes
+are limited to once per hour for these two public feeds, including after
+a source failure when a report was published.
+
+The workflow publishes the redacted, machine-readable **[cross_reference_results.json](https://github.com/MIT-SOC-CTH/CTH/blob/automation/ti-crossref-results/cross_reference_results.json)**
+to a dedicated automation report branch (created on the first eligible
+run), as well as a seven-day Actions artifact named `public-feed-review-report`.
+That branch contains only the JSON report and never writes to main or the
+approved registry. Its `catalog_git_blob_sha1` identifies the prepared
+snapshot evaluated, which can be newer than the committed main catalog
+while an upstream review PR is pending. Compare it with catalog_status.json.
+
+Exact matches in a current feed are automatically recorded as `ti_matched`
+with no analyst review to record the provider's assertion. DShield uses
+a 24-hour file-age ceiling and blocklist.de a two-hour ceiling. Unavailable,
+stale and undated sources are reported explicitly; no match is not evidence
+of safety. Partial results replace prior results with explicit source
+failures rather than silently carrying forward old positives. The GitHub
+job's successful publication means a report was written, not necessarily
+that both sources were available/current; inspect its `passed` and
+`all_feeds_current` fields and completion time. This is IP-only, not
+attribution or approval for blocking. Age of the report itself also matters.
