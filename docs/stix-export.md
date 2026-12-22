@@ -67,13 +67,16 @@ validators. Synthetic unit tests exercise all types, expiry, escaping,
 catalog mismatch, separation, and failure before output on inconsistent
 evidence. Test records are fictitious and must never be distributed.
 
-## Next milestone: authenticated TAXII 2.1 distribution
+## Continuous distribution: authenticated TAXII 2.1 lab
+
+The [TAXII 2.1 lab prototype](taxii-lab.md) now implements local authenticated
+read-only retrieval and persistence from the same verified report selectors.
+The offline bundle format below is not itself the versioned server store.
 
 SCO IDs follow the STIX 2.1 deterministic ID convention. Indicator IDs and
 bundle IDs are fresh UUIDv4 in this offline prototype. **Do not publish this
-prototype into a continuously polled collection** until the next milestone
-implements persistent Indicator IDs and version history, evidence lifetime
-and retirement semantics, and incremental TAXII retrieval. The server needs
+prototype into a continuously polled collection** instead use the lab version store, which implements persistent Indicator IDs,
+version history, evidence lifetime and retirement semantics, and incremental TAXII retrieval. The server needs
 HTTPS authentication, separate collections, discovery, API root, collection
 list, objects/manifest, paging, and `added_after` semantics tested with real
 clients. The existing repo is private; no raw GitHub URL is a TAXII server.
