@@ -24,8 +24,8 @@ class CandidateCatalogTests(unittest.TestCase):
                             and not r["malicious_confidence"]
                             and not r["framework_confidence"] for r in rows))
         self.assertEqual(APPROVED.read_bytes(), before)
-        with APPROVED.open(encoding="utf-8", newline="") as f:
-            self.assertEqual(list(csv.DictReader(f)), [])
+        # The independently maintained registry may contain operator entries.
+        # Catalog generation must not use, promote, or edit them.
 
     def test_replay_does_not_modify_existing_outputs(self):
         with tempfile.TemporaryDirectory() as d:

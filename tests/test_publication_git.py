@@ -25,6 +25,9 @@ class PublicationGitTests(unittest.TestCase):
             for name in names:
                 (data / name).write_text("baseline")
             (data / "approved_iocs.csv").write_text("protected")
+            manual = work / "data/manual-iocs"
+            manual.mkdir()
+            (manual / "manual_iocs.csv").write_text("manual-only fixture")
             git("add", ".")
             git("commit", "-m", "baseline")
             git("remote", "add", "origin", str(remote))
@@ -43,6 +46,8 @@ class PublicationGitTests(unittest.TestCase):
             first = publish()
             self.assertEqual(first.returncode, 0, first.stderr)
             self.assertEqual(first.stdout.strip(), "published")
+            self.assertEqual(git("show", "HEAD:data/manual-iocs/manual_iocs.csv"), "manual-only fixture")
+            self.assertEqual(git("show", "HEAD:data/agentic-ai/approved_iocs.csv"), "protected")
             ref = "refs/heads/automation/agentic-ioc-review"
             head = git("ls-remote", "origin", ref)
             git("reset", "--hard", base)
@@ -52,6 +57,7 @@ class PublicationGitTests(unittest.TestCase):
             self.assertEqual(git("ls-remote", "origin", ref), head)
             git("reset", "--hard", base)
             self.assertEqual((data / "approved_iocs.csv").read_text(), "protected")
+            self.assertEqual((manual / "manual_iocs.csv").read_text(), "manual-only fixture")
             git("config", "user.email", "human@example.invalid")
             git("commit", "--allow-empty", "-m", "human change")
             git("push", "--force", "origin", "HEAD:" + ref)
