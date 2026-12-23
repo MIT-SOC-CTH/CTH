@@ -97,6 +97,20 @@ class ExportSTIXTests(unittest.TestCase):
         self.assertFalse((self.output / "vt-personal-detection-only.stix.json").exists())
         self.assertEqual(self.approved.read_text(), "test-only registry unchanged\n")
 
+    def test_separate_manual_and_approved_entries_not_exported(self):
+        manual_value = "f" * 64
+        manual_dir = self.root.parent / "manual-iocs"
+        manual_dir.mkdir()
+        manual = manual_dir / "manual_iocs.csv"
+        manual.write_text(f"indicator,indicator_type\n{manual_value},sha256\n")
+        self.approved.write_text(f"indicator,indicator_type\n{manual_value},sha256\n")
+        before = (manual.read_bytes(), self.approved.read_bytes())
+        result = self.run_export()
+        self.assertEqual(result["eligible_observables"], 7)
+        for output in self.output.glob("*.json"):
+            self.assertNotIn(manual_value, output.read_text())
+        self.assertEqual((manual.read_bytes(), self.approved.read_bytes()), before)
+
     def test_stable_observable_id_and_pattern_escape(self):
         self.assertEqual(observable("ipv4", "8.8.8.8"), observable("ipv4", "8.8.8.8"))
         self.assertEqual(pattern("sha256", "c"*64), "[file:hashes.'SHA-256' = '"+"c"*64+"']")

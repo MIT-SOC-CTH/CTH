@@ -1,1 +1,9 @@
 A vendor-neutral threat intelligence platform that automates IOC collection, enrichment, validation and distribution across attack vectors. Supports GitHub, OSINT, APIs, STIX 2.1 and TAXII 2.1 for dynamic integration with SIEM, SOAR, firewalls and WAFs.
+
+## IOC sources
+
+- Automated public catalog: `data/agentic-ai/agentic_ai_iocs.csv` is generated from the pinned public upstream review snapshot. Do not edit it directly.
+- Manual source: `data/manual-iocs/manual_iocs.csv` preserves manually supplied records, separately from automated enrichment and distribution.
+- Operator registry: `data/agentic-ai/approved_iocs.csv` is independently maintained. Automated jobs never edit it or treat its membership as permission for external lookups or deployment.
+
+See [IOC source separation](docs/ioc-source-separation.md), [STIX export](docs/stix-export.md), and [TAXII lab](docs/taxii-lab.md).
