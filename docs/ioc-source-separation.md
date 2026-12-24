@@ -2,8 +2,8 @@
 
 | Dataset | Location | Maintainer | Automatic use |
 | --- | --- | --- | --- |
-| Public upstream review snapshot | `data/agentic-ai/pending_review.csv` | Scheduled public ingestion | Derives the exact candidate catalog |
-| Public exact catalog | `data/agentic-ai/agentic_ai_iocs.csv` | Generated; do not edit | Keyless cross-reference, eligible personal VirusTotal checks, review-only STIX export |
+| Public upstream review snapshot | `data/agentic-ai/pending_review.csv` | Scheduled public ingestion | Derives the candidate catalog |
+| Public IOC and fingerprint catalog | `data/agentic-ai/agentic_ai_iocs.csv` | Generated; do not edit | Exact types only: keyless cross-reference, eligible personal VirusTotal checks, review-only STIX export; User-Agent: watchlist hunting only |
 | Manual source | `data/manual-iocs/manual_iocs.csv` | Operator | None |
 | Operator registry | `data/agentic-ai/approved_iocs.csv` | Operator | None |
 
@@ -16,13 +16,13 @@ pending review file. Do not change the sealed public manifest to accept a
 manual entry.
 
 The initial split preserves the five manually supplied records from the
-edited catalog on main. It restores the exact generated public catalog
-(500 records, matching the committed integrity manifest) and leaves the
+edited catalog on main. It restored the generated public exact-IOC catalog
+(500 records at that time, before User-Agent support) and leaves the
 operator registry byte-for-byte unchanged. The five manual records also
 have entries in the operator registry; their existing registration is
 not interpreted as approval for external disclosure or enforcement.
 
-The manual file is private reference data: it is not an input to the
+The manual file is separately maintained reference data: it is not an input to the
 scheduled public enrichment, public STIX candidate, or TAXII collections.
 It is not copied into their published artifacts. No manual-source merge,
 promotion, external query, sharing or blocking is implicit. If a value is
@@ -30,9 +30,9 @@ independently supplied by the allowlisted public upstream in future, only
 that independently obtained public record is eligible for the public
 pipeline under its existing policy.
 
-The repository is private. Keep manual/customer-restricted information
+The repository is public on GitHub. Do not commit private or customer-restricted information. Keep restricted information
 out of third-party lookups and exported bundles. A read-only GitHub deploy
-key still grants read access to the whole private repository, including
+key still grants read access to the whole repository, including
 manual records. Do not use that key to copy the repository to an external
 VM without explicit authorization for those records; use a separately
 scoped public-only publication mechanism if necessary.

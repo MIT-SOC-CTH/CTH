@@ -43,6 +43,16 @@ class PublicFeedsTests(unittest.TestCase):
         self.assertEqual(result["promoted"], 0)
         self.assertEqual((self.root / "agentic_ai_iocs.csv").read_bytes(), self.data)
 
+    def test_user_agent_even_ip_shaped_is_not_cross_referenced(self):
+        data = self.data + b"9.9.9.9,user_agent,pending_review\n"
+        (self.root / "agentic_ai_iocs.csv").write_bytes(data)
+        self.status.update(catalog_git_blob_sha1=_blob_id(data), catalog_record_count=5)
+        (self.root / "catalog_status.json").write_text(json.dumps(self.status))
+        report = run(self.root, self.out, self.transport, clock=lambda: NOW)
+        self.assertEqual(report["catalog_rows"], 5)
+        self.assertEqual(report["distinct_public_ips_reviewed"], 2)
+        self.assertNotIn("9.9.9.9", {item["indicator"] for item in report["matches"]})
+
     def test_failed_feed_does_not_imply_no_hits(self):
         def one_fails(name):
             return (b"<html>failure</html>", None) if name == "sans_dshield" else self.transport(name)

@@ -2,8 +2,10 @@ A vendor-neutral threat intelligence platform that automates IOC collection, enr
 
 ## IOC sources
 
-- Automated public catalog: `data/agentic-ai/agentic_ai_iocs.csv` is generated from the pinned public upstream review snapshot. Do not edit it directly.
+- Automated public catalog: `data/agentic-ai/agentic_ai_iocs.csv` includes public exact IOCs plus review-only User-Agent fingerprints, generated from the pinned public upstream review snapshot. Do not edit it directly.
 - Manual source: `data/manual-iocs/manual_iocs.csv` preserves manually supplied records, separately from automated enrichment and distribution.
 - Operator registry: `data/agentic-ai/approved_iocs.csv` is independently maintained. Automated jobs never edit it or treat its membership as permission for external lookups or deployment.
 
-See [IOC source separation](docs/ioc-source-separation.md), [STIX export](docs/stix-export.md), and [TAXII lab](docs/taxii-lab.md).
+- User-Agent hunting view: the scheduled workflow also prepares a dedicated Sentinel-compatible User-Agent watchlist CSV. It is detection context, not a reputation or blocking feed.
+
+See [User-Agent fingerprints](docs/user-agent-fingerprints.md), [IOC source separation](docs/ioc-source-separation.md), [STIX export](docs/stix-export.md), and [TAXII lab](docs/taxii-lab.md).

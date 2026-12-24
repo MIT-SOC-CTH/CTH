@@ -6,7 +6,7 @@ from pathlib import Path
 
 from scripts.agentic_ai.sync_iocs import FIELDS, ROOT
 from scripts.agentic_ai.export_review_watchlist import build
-from scripts.agentic_ai.publish_candidate_catalog import candidate_rows
+from scripts.agentic_ai.publish_candidate_catalog import candidate_rows, EXACT_TYPES
 from scripts.agentic_ai.operational_sync import read_previous
 
 SNAP = ROOT / "data/agentic-ai/pending_review.csv"
@@ -38,7 +38,7 @@ class ReviewWatchlistExportTests(unittest.TestCase):
             p = Path(d)
             report = build(SNAP, p / "export")
             catalog = candidate_rows(SNAP)
-            eligible = {(r["indicator_type"], r["indicator"]) for r in catalog}
+            eligible = {(r["indicator_type"], r["indicator"]) for r in catalog if r["indicator_type"] in EXACT_TYPES}
             ip_eligible = {k for k in eligible if k[0] in ("ipv4", "ipv6")}
             self.assertEqual(report["source_rows"], len(read_previous(SNAP)))
             self.assertEqual(report["exact_match_candidate_count"], len(eligible))

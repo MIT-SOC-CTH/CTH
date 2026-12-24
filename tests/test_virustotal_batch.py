@@ -133,6 +133,22 @@ class VTBatchTests(unittest.TestCase):
         self.assertNotIn(manual_only, json.dumps(r))
         self.assertEqual((manual.read_bytes(), approved.read_bytes()), before)
 
+    def test_combined_catalog_user_agent_never_queries(self):
+        ua = "SyntheticAgent/1.0"
+        raw = (self.root / "agentic_ai_iocs.csv").read_bytes()
+        data = raw + f"{ua},user_agent,pending_review\n".encode()
+        (self.root / "agentic_ai_iocs.csv").write_bytes(data)
+        (self.root / "pending_review.csv").write_bytes(data)
+        (self.root / "catalog_status.json").write_text(json.dumps({
+            "catalog_git_blob_sha1": _blob_id(data), "source_git_blob_sha1": _blob_id(data),
+            "catalog_record_count": len(HASHES)+len(TYPED)+1,
+            "auto_promote": False, "status": "unverified_pending_review"}))
+        self.policy["auto_include_future_public_upstream_iocs"] = True
+        r = self.run_case(transport=lambda k,v,key:(self.calls.append(v) or (404,b"")))
+        self.assertNotIn(ua, self.calls)
+        self.assertNotIn(ua, json.dumps(r))
+        self.assertEqual(r["eligible_iocs"], len(HASHES)+1)
+
     def test_fresh_positive_cached_and_new_recheck_intervals(self):
         row={"last_attempt_at":NOW.isoformat(),"result":"ti_matched",
              "analysis_valid_until":(NOW+timedelta(days=90)).isoformat()}
