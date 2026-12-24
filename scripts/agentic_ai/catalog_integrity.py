@@ -37,7 +37,7 @@ def make_status(source, catalog):
     expected = encode_catalog(rows).encode("utf-8")
     actual = catalog.read_bytes()
     if actual != expected:
-        raise ValueError("catalog does not match the source's exact pending-review IOCs")
+        raise ValueError("catalog does not match the source's pending-review IOC and fingerprint projection")
     kind_counts = Counter(row["indicator_type"] for row in rows)
     return {
         "schema_version": 1,
@@ -49,6 +49,9 @@ def make_status(source, catalog):
         "catalog_git_blob_sha1": _blob_sha1(actual),
         "indicator_type_counts": dict(sorted(kind_counts.items())),
         "public_ip_count": kind_counts["ipv4"] + kind_counts["ipv6"],
+        "exact_ioc_count": len(rows) - kind_counts["user_agent"],
+        "user_agent_record_count": kind_counts["user_agent"],
+        "distinct_user_agents": len({r["indicator"] for r in rows if r["indicator_type"] == "user_agent"}),
         "status": "unverified_pending_review",
         "maliciousness": "unknown",
         "reported_date_is_last_seen": False,
@@ -93,6 +96,8 @@ def main():
     print(json.dumps({"source_records": report["source_record_count"],
                       "catalog_records": report["catalog_record_count"],
                       "public_ips": report["public_ip_count"],
+                      "exact_iocs": report["exact_ioc_count"],
+                      "user_agents": report["distinct_user_agents"],
                       "status": report["status"]}, sort_keys=True))
 
 

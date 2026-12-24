@@ -8,7 +8,7 @@ have been independently approved as malicious.
 
 | Path | Purpose | Validation |
 | --- | --- | --- |
-| [agentic_ai_iocs.csv](../data/agentic-ai/agentic_ai_iocs.csv) | Main repository IOC candidate catalog: IP, domain, URL, hash; every row `pending_review` | Structurally valid, **unverified**, not an approved blocklist |
+| [agentic_ai_iocs.csv](../data/agentic-ai/agentic_ai_iocs.csv) | Main repository IOC candidate catalog: IP, domain, URL, hash and User-Agent fingerprints; every row `pending_review` | Structurally valid, **unverified**, not an approved blocklist |
 | [pending_review.csv](../data/agentic-ai/pending_review.csv) | Full 2,017-record upstream review snapshot, including fingerprint/context rows | Unverified |
 | [approved_iocs.csv](../data/agentic-ai/approved_iocs.csv) | Separately protected approved-only registry | Currently header-only; zero verified approvals |
 | [candidate_state.json](../data/agentic-ai/candidate_state.json) | Persistent lifecycle state | Review-only |
@@ -38,7 +38,7 @@ lifecycle state and the generated master catalog.
 1. Go to [Agentic AI IOC review](https://github.com/MIT-SOC-CTH/CTH/actions/workflows/update-agentic-iocs.yml).
 2. Select **Run workflow**, branch `main`, and execute.
 3. The workflow fetches the upstream source once, validates and compares it,
-   and generates both the full pending review and the exact-match catalog.
+   and generates both the full pending review and the candidate catalog.
 4. If upstream changes, the publish job opens/updates
    `automation/agentic-ioc-review` PR containing only the snapshot,
    candidate state, candidate catalog and status manifest. **Merge this PR after review** to
@@ -57,7 +57,7 @@ The approved IOC registry `approved_iocs.csv` is never written by the
 collection/publishing workflow. Generated review metadata is not a malicious
 verdict, and none of the CSVs authorizes auto-blocking or detection.
 Promotion to the approved registry requires a separate, verified analyst
-decision. The repository is private; evaluate source licensing and
+decision. The repository is public; evaluate source licensing and
 publication exposure before making it public.
 
 **Local reproduction:**

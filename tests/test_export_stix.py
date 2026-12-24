@@ -111,6 +111,23 @@ class ExportSTIXTests(unittest.TestCase):
             self.assertNotIn(manual_value, output.read_text())
         self.assertEqual((manual.read_bytes(), self.approved.read_bytes()), before)
 
+    def test_combined_catalog_user_agent_is_not_a_stix_indicator(self):
+        source = self.root / "pending_review.csv"
+        ua = dict.fromkeys(FIELDS, "")
+        ua.update(indicator_type="user_agent", indicator="SyntheticAgent/1.0", framework="test",
+                  classification="http_fingerprint", match_type="review_required",
+                  reported="2026-12-20", status="pending_review", recommended_action="review_only")
+        with source.open("a", newline="", encoding="utf-8") as f:
+            csv.DictWriter(f, fieldnames=FIELDS).writerow(ua)
+        (self.root / "agentic_ai_iocs.csv").unlink()
+        (self.root / "catalog_status.json").unlink()
+        catalog(source, self.root / "agentic_ai_iocs.csv")
+        manifest(source, self.root / "agentic_ai_iocs.csv", self.root / "catalog_status.json")
+        result = self.run_export()
+        self.assertEqual(result["eligible_observables"], 7)
+        for output in self.output.glob("*.stix.json"):
+            self.assertNotIn("SyntheticAgent/1.0", output.read_text())
+
     def test_stable_observable_id_and_pattern_escape(self):
         self.assertEqual(observable("ipv4", "8.8.8.8"), observable("ipv4", "8.8.8.8"))
         self.assertEqual(pattern("sha256", "c"*64), "[file:hashes.'SHA-256' = '"+"c"*64+"']")
