@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "completed_at": "2026-12-25T13:39:26.035801+00:00",
-  "catalog_git_blob_sha1": "e22f1a0c4b39a44422463bbb0a9c7e99e733048e",
-  "catalog_rows": 684,
-  "distinct_public_ips_reviewed": 283,
+  "completed_at": "2026-12-25T22:49:58.878407+00:00",
+  "catalog_git_blob_sha1": "2edc53307bbc39b31adc12f1b0726a8b2fad26ad",
+  "catalog_rows": 689,
+  "distinct_public_ips_reviewed": 286,
   "sources": {
     "sans_dshield": {
       "url": "https://feeds.dshield.org/feeds/top10.txt",
@@ -11,14 +11,14 @@
       "coverage": "top source IPs; limited sample of observed activity",
       "max_age_hours": 24,
       "claim": "reported_attack_source",
-      "retrieved_at": "2026-12-25T13:39:25.452786+00:00",
+      "retrieved_at": "2026-12-25T22:49:58.223452+00:00",
       "status": "success",
       "freshness": "current",
-      "file_fresh_until": "2026-12-25T19:30:37+00:00",
-      "feed_ip_count": 10,
+      "file_fresh_until": "2026-12-26T21:31:16+00:00",
+      "feed_ip_count": 9,
       "match_count": 0,
-      "response_sha256": "1ea55c3019b74d84aa036c4729004a1a2bccf308eff2e53f0bf461fa30464dc7",
-      "last_modified": "Thu, 24 Dec 2026 19:30:37 GMT"
+      "response_sha256": "01f91490b5db79ed791f8a138ca4140149d30b6c9ba4c9851fe0379fd3edf992",
+      "last_modified": "Fri, 25 Dec 2026 21:31:16 GMT"
     },
     "blocklist_de": {
       "url": "https://lists.blocklist.de/lists/all.txt",
@@ -26,14 +26,14 @@
       "coverage": "provider-reported attack activity within the last 48 hours and listed spam networks",
       "max_age_hours": 2,
       "claim": "reported_attack_or_spam_source",
-      "retrieved_at": "2026-12-25T13:39:25.452786+00:00",
+      "retrieved_at": "2026-12-25T22:49:58.223452+00:00",
       "status": "success",
       "freshness": "current",
-      "file_fresh_until": "2026-12-25T15:24:02+00:00",
-      "feed_ip_count": 26769,
+      "file_fresh_until": "2026-12-26T00:24:02+00:00",
+      "feed_ip_count": 26842,
       "match_count": 1,
-      "response_sha256": "6afd90bb88a08627fe37815600515c0eedb52ddc49248ffb2111dbfdfd086e5d",
-      "last_modified": "Fri, 25 Dec 2026 13:24:02 GMT"
+      "response_sha256": "89231200dcd63031a3f0cc1b57009b897daafa2afa70c20fd486896b10ca0690",
+      "last_modified": "Fri, 25 Dec 2026 22:24:02 GMT"
     }
   },
   "matches": [
@@ -46,7 +46,7 @@
         "blocklist_de"
       ],
       "provider_file_fresh_until": {
-        "blocklist_de": "2026-12-25T15:24:02+00:00"
+        "blocklist_de": "2026-12-26T00:24:02+00:00"
       },
       "match_scope": "exact_ip",
       "disposition": "ti_matched",
