@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "completed_at": "2026-12-26T05:46:52.619070+00:00",
+  "completed_at": "2026-12-26T21:44:52.213766+00:00",
   "catalog_git_blob_sha1": "2edc53307bbc39b31adc12f1b0726a8b2fad26ad",
   "catalog_rows": 689,
   "distinct_public_ips_reviewed": 286,
@@ -11,14 +11,14 @@
       "coverage": "top source IPs; limited sample of observed activity",
       "max_age_hours": 24,
       "claim": "reported_attack_source",
-      "retrieved_at": "2026-12-26T05:46:52.023489+00:00",
+      "retrieved_at": "2026-12-26T21:44:51.696843+00:00",
       "status": "success",
       "freshness": "current",
-      "file_fresh_until": "2026-12-26T21:31:16+00:00",
-      "feed_ip_count": 9,
+      "file_fresh_until": "2026-12-27T15:04:40+00:00",
+      "feed_ip_count": 8,
       "match_count": 0,
-      "response_sha256": "01f91490b5db79ed791f8a138ca4140149d30b6c9ba4c9851fe0379fd3edf992",
-      "last_modified": "Fri, 25 Dec 2026 21:31:16 GMT"
+      "response_sha256": "c1cfcca4be54250b1abbccf3e8660035f2e4ecdede31808ede8a046b926098ea",
+      "last_modified": "Sat, 26 Dec 2026 15:04:40 GMT"
     },
     "blocklist_de": {
       "url": "https://lists.blocklist.de/lists/all.txt",
@@ -26,19 +26,19 @@
       "coverage": "provider-reported attack activity within the last 48 hours and listed spam networks",
       "max_age_hours": 2,
       "claim": "reported_attack_or_spam_source",
-      "retrieved_at": "2026-12-26T05:46:52.023489+00:00",
+      "retrieved_at": "2026-12-26T21:44:51.696843+00:00",
       "status": "success",
       "freshness": "current",
-      "file_fresh_until": "2026-12-26T07:30:03+00:00",
-      "feed_ip_count": 26370,
+      "file_fresh_until": "2026-12-26T23:30:02+00:00",
+      "feed_ip_count": 26282,
       "match_count": 1,
-      "response_sha256": "d06d86c304df944e91c3929efaf0df77acd1f42a92b889ad070b560ac007b3da",
-      "last_modified": "Sat, 26 Dec 2026 05:30:03 GMT"
+      "response_sha256": "ee7910643d67be4908c36cd5bd93e7810d05162cb57918821b2503a8d1c18033",
+      "last_modified": "Sat, 26 Dec 2026 21:30:02 GMT"
     }
   },
   "matches": [
     {
-      "indicator": "45.148.10.14",
+      "indicator": "176.111.37.5",
       "provider_listings": [
         "blocklist_de"
       ],
@@ -46,7 +46,7 @@
         "blocklist_de"
       ],
       "provider_file_fresh_until": {
-        "blocklist_de": "2026-12-26T07:30:03+00:00"
+        "blocklist_de": "2026-12-26T23:30:02+00:00"
       },
       "match_scope": "exact_ip",
       "disposition": "ti_matched",
