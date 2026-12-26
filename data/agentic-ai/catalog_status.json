@@ -3,26 +3,26 @@
   "approved_registry_file": "data/agentic-ai/approved_iocs.csv",
   "auto_promote": false,
   "catalog_file": "data/agentic-ai/agentic_ai_iocs.csv",
-  "catalog_git_blob_sha1": "e22f1a0c4b39a44422463bbb0a9c7e99e733048e",
-  "catalog_record_count": 684,
-  "distinct_user_agents": 184,
-  "exact_ioc_count": 500,
+  "catalog_git_blob_sha1": "2edc53307bbc39b31adc12f1b0726a8b2fad26ad",
+  "catalog_record_count": 689,
+  "distinct_user_agents": 186,
+  "exact_ioc_count": 503,
   "indicator_type_counts": {
     "domain": 90,
-    "ipv4": 282,
+    "ipv4": 285,
     "ipv6": 1,
     "md5": 20,
     "sha256": 49,
     "url": 58,
-    "user_agent": 184
+    "user_agent": 186
   },
   "maliciousness": "unknown",
-  "public_ip_count": 283,
+  "public_ip_count": 286,
   "reported_date_is_last_seen": false,
   "schema_version": 1,
   "source_file": "data/agentic-ai/pending_review.csv",
-  "source_git_blob_sha1": "0062ef00411047a26432ab2c40d4a029373ab8d0",
-  "source_record_count": 2017,
+  "source_git_blob_sha1": "b909e12dd8bcf2d453260726c989b2cae09ac925",
+  "source_record_count": 2030,
   "status": "unverified_pending_review",
-  "user_agent_record_count": 184
+  "user_agent_record_count": 186
 }
