@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "completed_at": "2026-12-28T06:15:35.470398+00:00",
+  "completed_at": "2026-12-28T16:41:19.966434+00:00",
   "catalog_git_blob_sha1": "2edc53307bbc39b31adc12f1b0726a8b2fad26ad",
   "catalog_rows": 689,
   "distinct_public_ips_reviewed": 286,
@@ -11,14 +11,14 @@
       "coverage": "top source IPs; limited sample of observed activity",
       "max_age_hours": 24,
       "claim": "reported_attack_source",
-      "retrieved_at": "2026-12-28T06:15:34.826774+00:00",
+      "retrieved_at": "2026-12-28T16:41:19.273660+00:00",
       "status": "success",
       "freshness": "current",
-      "file_fresh_until": "2026-12-28T09:30:52+00:00",
-      "feed_ip_count": 8,
+      "file_fresh_until": "2026-12-29T13:10:46+00:00",
+      "feed_ip_count": 10,
       "match_count": 0,
-      "response_sha256": "edd9b94c8126eb22324a4ca39623968a9ee02c5f17aac3fd14a1e5c9480ac93b",
-      "last_modified": "Sun, 27 Dec 2026 09:30:52 GMT"
+      "response_sha256": "1ea55c3019b74d84aa036c4729004a1a2bccf308eff2e53f0bf461fa30464dc7",
+      "last_modified": "Mon, 28 Dec 2026 13:10:46 GMT"
     },
     "blocklist_de": {
       "url": "https://lists.blocklist.de/lists/all.txt",
@@ -26,38 +26,17 @@
       "coverage": "provider-reported attack activity within the last 48 hours and listed spam networks",
       "max_age_hours": 2,
       "claim": "reported_attack_or_spam_source",
-      "retrieved_at": "2026-12-28T06:15:34.826774+00:00",
+      "retrieved_at": "2026-12-28T16:41:19.273660+00:00",
       "status": "success",
       "freshness": "current",
-      "file_fresh_until": "2026-12-28T08:06:02+00:00",
-      "feed_ip_count": 25060,
-      "match_count": 2,
-      "response_sha256": "781c63e7da5425dddcf06a69839779833af08fcbede93445a43036809c6ca177",
-      "last_modified": "Mon, 28 Dec 2026 06:06:02 GMT"
+      "file_fresh_until": "2026-12-28T18:24:03+00:00",
+      "feed_ip_count": 25297,
+      "match_count": 1,
+      "response_sha256": "718e9ce97b37756dcce485e3baad25ce695451dd0a276d771d5f76d0cbe492a1",
+      "last_modified": "Mon, 28 Dec 2026 16:24:03 GMT"
     }
   },
   "matches": [
-    {
-      "indicator": "176.111.37.5",
-      "provider_listings": [
-        "blocklist_de"
-      ],
-      "current_provider_listings": [
-        "blocklist_de"
-      ],
-      "provider_file_fresh_until": {
-        "blocklist_de": "2026-12-28T08:06:02+00:00"
-      },
-      "match_scope": "exact_ip",
-      "disposition": "ti_matched",
-      "analyst_review_required_for_cross_reference": false,
-      "provider_claims": [
-        "reported_attack_or_spam_source"
-      ],
-      "maliciousness": "provider_reported_activity",
-      "verified_independent_groups": 0,
-      "approved_for_blocking": false
-    },
     {
       "indicator": "45.148.10.14",
       "provider_listings": [
@@ -67,7 +46,7 @@
         "blocklist_de"
       ],
       "provider_file_fresh_until": {
-        "blocklist_de": "2026-12-28T08:06:02+00:00"
+        "blocklist_de": "2026-12-28T18:24:03+00:00"
       },
       "match_scope": "exact_ip",
       "disposition": "ti_matched",
@@ -80,8 +59,8 @@
       "approved_for_blocking": false
     }
   ],
-  "matched_distinct_ips": 2,
-  "current_ti_matched_ips": 2,
+  "matched_distinct_ips": 1,
+  "current_ti_matched_ips": 1,
   "historical_or_undated_matched_ips": 0,
   "all_feeds_current": true,
   "no_match_means_safe": false,
