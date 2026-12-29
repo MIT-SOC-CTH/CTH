@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "completed_at": "2026-12-29T14:56:41.964967+00:00",
+  "completed_at": "2026-12-29T23:31:22.986011+00:00",
   "catalog_git_blob_sha1": "2edc53307bbc39b31adc12f1b0726a8b2fad26ad",
   "catalog_rows": 689,
   "distinct_public_ips_reviewed": 286,
@@ -11,14 +11,14 @@
       "coverage": "top source IPs; limited sample of observed activity",
       "max_age_hours": 24,
       "claim": "reported_attack_source",
-      "retrieved_at": "2026-12-29T14:56:41.397997+00:00",
+      "retrieved_at": "2026-12-29T23:31:22.561226+00:00",
       "status": "success",
       "freshness": "current",
-      "file_fresh_until": "2026-12-30T05:14:16+00:00",
+      "file_fresh_until": "2026-12-30T15:34:27+00:00",
       "feed_ip_count": 9,
       "match_count": 0,
       "response_sha256": "25a853ddcc0ce4b3a53a471cc28da3a7f4475116b578b48d893c7c2f869a7ac9",
-      "last_modified": "Tue, 29 Dec 2026 05:14:16 GMT"
+      "last_modified": "Tue, 29 Dec 2026 15:34:27 GMT"
     },
     "blocklist_de": {
       "url": "https://lists.blocklist.de/lists/all.txt",
@@ -26,14 +26,14 @@
       "coverage": "provider-reported attack activity within the last 48 hours and listed spam networks",
       "max_age_hours": 2,
       "claim": "reported_attack_or_spam_source",
-      "retrieved_at": "2026-12-29T14:56:41.397997+00:00",
+      "retrieved_at": "2026-12-29T23:31:22.561226+00:00",
       "status": "success",
       "freshness": "current",
-      "file_fresh_until": "2026-12-29T16:48:02+00:00",
-      "feed_ip_count": 26949,
+      "file_fresh_until": "2026-12-30T01:30:03+00:00",
+      "feed_ip_count": 26728,
       "match_count": 1,
-      "response_sha256": "caa9df525339d1628b8cf298067d3cc3e176b869297f691271226180230f6a02",
-      "last_modified": "Tue, 29 Dec 2026 14:48:02 GMT"
+      "response_sha256": "46bd954b36adae28f941a6422afcfc04427fe8f72115f46cd55c9fdcc4ee20d9",
+      "last_modified": "Tue, 29 Dec 2026 23:30:03 GMT"
     }
   },
   "matches": [
@@ -46,7 +46,7 @@
         "blocklist_de"
       ],
       "provider_file_fresh_until": {
-        "blocklist_de": "2026-12-29T16:48:02+00:00"
+        "blocklist_de": "2026-12-30T01:30:03+00:00"
       },
       "match_scope": "exact_ip",
       "disposition": "ti_matched",
