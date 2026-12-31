@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "completed_at": "2026-12-31T14:26:04.058418+00:00",
+  "completed_at": "2026-12-31T23:30:59.633690+00:00",
   "catalog_git_blob_sha1": "218904cd32562ef88b1f7d08c045de50edf2c49a",
   "catalog_rows": 693,
   "distinct_public_ips_reviewed": 286,
@@ -11,9 +11,9 @@
       "coverage": "top source IPs; limited sample of observed activity",
       "max_age_hours": 24,
       "claim": "reported_attack_source",
-      "retrieved_at": "2026-12-31T14:26:03.530362+00:00",
+      "retrieved_at": "2026-12-31T23:30:58.996670+00:00",
       "status": "success",
-      "freshness": "current",
+      "freshness": "stale",
       "file_fresh_until": "2026-12-31T22:48:05+00:00",
       "feed_ip_count": 7,
       "match_count": 0,
@@ -26,14 +26,14 @@
       "coverage": "provider-reported attack activity within the last 48 hours and listed spam networks",
       "max_age_hours": 2,
       "claim": "reported_attack_or_spam_source",
-      "retrieved_at": "2026-12-31T14:26:03.530362+00:00",
+      "retrieved_at": "2026-12-31T23:30:58.996670+00:00",
       "status": "success",
       "freshness": "current",
-      "file_fresh_until": "2026-12-31T16:07:01+00:00",
-      "feed_ip_count": 26886,
+      "file_fresh_until": "2027-01-01T01:12:02+00:00",
+      "feed_ip_count": 26676,
       "match_count": 1,
-      "response_sha256": "4ce2e348ffc35028d9338d2f59142358833f04aab8c9e46a8026a5b3d46fd125",
-      "last_modified": "Thu, 31 Dec 2026 14:07:01 GMT"
+      "response_sha256": "8697d83bc09557610d12d1b477369514a7dd0bcd885f40a879665346cc1c38cb",
+      "last_modified": "Thu, 31 Dec 2026 23:12:02 GMT"
     }
   },
   "matches": [
@@ -46,7 +46,7 @@
         "blocklist_de"
       ],
       "provider_file_fresh_until": {
-        "blocklist_de": "2026-12-31T16:07:01+00:00"
+        "blocklist_de": "2027-01-01T01:12:02+00:00"
       },
       "match_scope": "exact_ip",
       "disposition": "ti_matched",
@@ -62,7 +62,7 @@
   "matched_distinct_ips": 1,
   "current_ti_matched_ips": 1,
   "historical_or_undated_matched_ips": 0,
-  "all_feeds_current": true,
+  "all_feeds_current": false,
   "no_match_means_safe": false,
   "maliciousness": "not_assessed",
   "framework_attribution": "not_assessed",
